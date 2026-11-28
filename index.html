@@ -16,66 +16,88 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
 
-  <!-- Sticky Glass Navbar -->
-  <header class="site-header" id="site-header">
-    <div class="container navbar-inner">
-      <a href="index.html" class="brand" aria-label="My Portfolio Home">
-        <span class="brand-mark">LB</span>
-        <span class="brand-name">My Portfolio</span>
-        <span class="brand-tag">BSIT</span>
-      </a>
+  <!-- Mobile Topbar (visible on tablet/mobile) -->
+  <header class="mobile-topbar" id="mobile-topbar">
+    <a href="index.html" class="brand" aria-label="My Portfolio Home">
+      <span class="brand-mark">LB</span>
+      <span class="brand-name">My Portfolio</span>
+      <span class="brand-tag">BSIT</span>
+    </a>
 
-      <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="index.html" class="nav-link active" aria-current="page">
-          <i data-lucide="home"></i>
-          <span>Home</span>
-        </a>
-        <a href="activities.html" class="nav-link">
-          <i data-lucide="file-text"></i>
-          <span>Activities</span>
-        </a>
-        <a href="certificates.html" class="nav-link">
-          <i data-lucide="award"></i>
-          <span>Certificates</span>
-        </a>
-      </nav>
+    <div class="nav-actions">
+      <button type="button" class="icon-btn theme-toggle" aria-label="Switch to dark mode" aria-pressed="true">
+        <i data-lucide="sun" class="icon-sun"></i>
+        <i data-lucide="moon" class="icon-moon"></i>
+      </button>
+      <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation sidebar" aria-expanded="false" aria-controls="site-sidebar">
+        <i data-lucide="menu" class="icon-menu"></i>
+        <i data-lucide="x" class="icon-close"></i>
+      </button>
+    </div>
+  </header>
 
-      <div class="nav-actions">
-        <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" aria-pressed="true">
-          <i data-lucide="sun" class="icon-sun"></i>
-          <i data-lucide="moon" class="icon-moon"></i>
-        </button>
-        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
-          <i data-lucide="menu" class="icon-menu"></i>
-          <i data-lucide="x" class="icon-close"></i>
+  <!-- Sidebar Backdrop (mobile drawer overlay) -->
+  <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+  <!-- Fixed Left Sidebar Navigation -->
+  <aside class="site-sidebar" id="site-sidebar" aria-label="Site Sidebar">
+    <div class="sidebar-top">
+      <div class="sidebar-brand-row">
+        <a href="index.html" class="brand" aria-label="My Portfolio Home">
+          <span class="brand-mark">LB</span>
+          <span class="brand-text">
+            <span class="brand-name">My Portfolio</span>
+            <span class="brand-sub">BSIT · JHCSC</span>
+          </span>
+        </a>
+        <button type="button" class="icon-btn sidebar-close-btn" id="sidebar-close-btn" aria-label="Close navigation sidebar">
+          <i data-lucide="x"></i>
         </button>
       </div>
-    </div>
 
-    <!-- Mobile Hamburger Drawer -->
-    <div class="mobile-drawer" id="mobile-drawer">
-      <div class="mobile-drawer-inner">
-        <nav class="mobile-nav-list" aria-label="Mobile Navigation">
-          <a href="index.html" class="mobile-nav-link active" aria-current="page">
-            <span class="mobile-nav-link-left"><i data-lucide="home"></i><span>Home</span></span>
-            <i data-lucide="arrow-up-right"></i>
+      <div class="sidebar-section">
+        <span class="sidebar-section-label">Navigation</span>
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="index.html" class="nav-link active" aria-current="page">
+            <i data-lucide="home"></i>
+            <span>Home</span>
           </a>
-          <a href="activities.html" class="mobile-nav-link">
-            <span class="mobile-nav-link-left"><i data-lucide="file-text"></i><span>Activities</span></span>
-            <i data-lucide="arrow-up-right"></i>
+          <a href="activities.html" class="nav-link">
+            <i data-lucide="file-text"></i>
+            <span>Activities</span>
           </a>
-          <a href="certificates.html" class="mobile-nav-link">
-            <span class="mobile-nav-link-left"><i data-lucide="award"></i><span>Certificates</span></span>
-            <i data-lucide="arrow-up-right"></i>
+          <a href="certificates.html" class="nav-link">
+            <i data-lucide="award"></i>
+            <span>Certificates</span>
           </a>
         </nav>
       </div>
     </div>
-  </header>
+
+    <div class="sidebar-footer">
+      <button type="button" class="sidebar-theme-btn theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" aria-pressed="true">
+        <span class="sidebar-theme-left">
+          <i data-lucide="sun" class="icon-sun"></i>
+          <i data-lucide="moon" class="icon-moon"></i>
+          <span class="theme-label-dark">Dark Mode</span>
+          <span class="theme-label-light">Light Mode</span>
+        </span>
+        <span class="theme-switch-pill" aria-hidden="true"></span>
+      </button>
+
+      <div class="sidebar-profile-mini">
+        <span class="sidebar-profile-dot" aria-hidden="true"></span>
+        <div class="sidebar-profile-info">
+          <span class="sidebar-profile-name">Louise Victor Bello</span>
+          <span class="sidebar-profile-role">4th Year BSIT</span>
+        </div>
+      </div>
+    </div>
+  </aside>
 
   <main class="page-main">
     <div class="container">
@@ -344,6 +366,6 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
   <script src="https://unpkg.com/lucide@1.61.0/dist/umd/lucide.min.js" defer></script>
-  <script src="app.js?v=3" defer></script>
+  <script src="app.js?v=4" defer></script>
 </body>
 </html>

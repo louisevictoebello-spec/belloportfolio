@@ -24,7 +24,7 @@ function configurePdfWorker() {
    -------------------------------------------------------------------------- */
 function initThemeToggle() {
   const root = document.documentElement;
-  const toggleBtn = document.getElementById('theme-toggle');
+  const toggleBtns = document.querySelectorAll('.theme-toggle');
 
   let saved = null;
   try {
@@ -36,12 +36,14 @@ function initThemeToggle() {
   const initialTheme = saved === 'dark' ? 'dark' : 'light';
   applyTheme(initialTheme, false);
 
-  if (!toggleBtn) return;
+  if (toggleBtns.length === 0) return;
 
-  toggleBtn.addEventListener('click', () => {
-    const current = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-    const next = current === 'dark' ? 'light' : 'dark';
-    applyTheme(next, true);
+  toggleBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const current = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next, true);
+    });
   });
 
   function applyTheme(theme, persist) {
@@ -53,61 +55,71 @@ function initThemeToggle() {
         // Ignore storage errors in restricted contexts
       }
     }
-    if (toggleBtn) {
-      const isDark = theme === 'dark';
-      toggleBtn.setAttribute('aria-pressed', String(!isDark));
-      toggleBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
-    }
+    const isDark = theme === 'dark';
+    toggleBtns.forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(isDark));
+      btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    });
   }
 }
 
 /* --------------------------------------------------------------------------
-   2. Sticky Navbar & Mobile Drawer
+   2. Sidebar Navigation & Mobile Slide-Over Drawer
    -------------------------------------------------------------------------- */
 function initNavigation() {
-  const header = document.getElementById('site-header');
+  const mobileTopbar = document.getElementById('mobile-topbar');
   const menuBtn = document.getElementById('mobile-menu-btn');
-  const drawer = document.getElementById('mobile-drawer');
+  const closeBtn = document.getElementById('sidebar-close-btn');
+  const sidebar = document.getElementById('site-sidebar');
+  const backdrop = document.getElementById('sidebar-backdrop');
 
-  const updateHeaderScroll = () => {
-    if (!header) return;
-    header.classList.toggle('scrolled', window.scrollY > 12);
+  const updateTopbarScroll = () => {
+    if (!mobileTopbar) return;
+    mobileTopbar.classList.toggle('scrolled', window.scrollY > 12);
   };
 
-  window.addEventListener('scroll', updateHeaderScroll, { passive: true });
-  updateHeaderScroll();
+  window.addEventListener('scroll', updateTopbarScroll, { passive: true });
+  updateTopbarScroll();
 
-  if (!menuBtn || !drawer) return;
+  if (!sidebar) return;
 
-  const setDrawerState = (open) => {
-    drawer.classList.toggle('open', open);
-    menuBtn.setAttribute('aria-expanded', String(open));
+  const setSidebarState = (open) => {
+    sidebar.classList.toggle('open', open);
+    if (backdrop) backdrop.classList.toggle('open', open);
+    if (menuBtn) menuBtn.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
   };
 
-  menuBtn.addEventListener('click', () => {
-    const isOpen = drawer.classList.contains('open');
-    setDrawerState(!isOpen);
-  });
+  if (menuBtn) {
+    menuBtn.addEventListener('click', () => {
+      const isOpen = sidebar.classList.contains('open');
+      setSidebarState(!isOpen);
+    });
+  }
 
-  drawer.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => setDrawerState(false));
-  });
+  if (closeBtn) {
+    closeBtn.addEventListener('click', () => setSidebarState(false));
+  }
 
-  document.addEventListener('click', (e) => {
-    if (drawer.classList.contains('open') && header && !header.contains(e.target)) {
-      setDrawerState(false);
-    }
+  if (backdrop) {
+    backdrop.addEventListener('click', () => setSidebarState(false));
+  }
+
+  sidebar.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      if (sidebar.classList.contains('open')) setSidebarState(false);
+    });
   });
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && drawer.classList.contains('open')) {
-      setDrawerState(false);
+    if (e.key === 'Escape' && sidebar.classList.contains('open')) {
+      setSidebarState(false);
     }
   });
 
   window.addEventListener('resize', () => {
-    if (window.innerWidth > 768 && drawer.classList.contains('open')) {
-      setDrawerState(false);
+    if (window.innerWidth > 900 && sidebar.classList.contains('open')) {
+      setSidebarState(false);
     }
   });
 }
