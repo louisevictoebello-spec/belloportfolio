@@ -763,3 +763,4 @@ document.addEventListener('DOMContentLoaded', () => {
   initCertificatesPage();
   initActivitiesPage();
 });
+ 
