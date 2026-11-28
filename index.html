@@ -1,155 +1,349 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfolio of Louise Victor L. Bello, a BSIT student and developer focused on creating practical, responsive, and user-friendly web and mobile systems.">
-  <title>Home - Portfolio</title>
+  <meta name="description" content="Portfolio of Louise Victor L. Bello — 4th-year BSIT student, IT practitioner, and AI-augmented systems builder.">
+  <title>Louise Victor L. Bello | IT &amp; AI Practitioner Portfolio</title>
 
-  <!-- Preconnect to external origins for faster resource loading -->
+  <!-- Prevent theme flicker & scope reveal animations cleanly -->
+  <script>
+    (function(){document.documentElement.classList.add('js-ready');try{var t=localStorage.getItem('portfolio-theme-v2');document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
+  </script>
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://unpkg.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Google Fonts: Non-render-blocking load (media=print trick) -->
-  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"></noscript>
-
-  <!-- CSS Stylesheet -->
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 
-  <div class="app-container">
-    
-    <!-- Mobile Top Header -->
-    <header class="mobile-header">
-      <div class="mobile-brand">My Portfolio</div>
-      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Navigation Menu">
-        <i data-lucide="menu"></i>
-      </button>
-    </header>
+  <!-- Sticky Glass Navbar -->
+  <header class="site-header" id="site-header">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand" aria-label="My Portfolio Home">
+        <span class="brand-mark">LB</span>
+        <span class="brand-name">My Portfolio</span>
+        <span class="brand-tag">BSIT</span>
+      </a>
 
-    <!-- Sidebar Navigation -->
-    <aside class="sidebar">
-      <!-- Sidebar Header Brand -->
-      <div class="sidebar-brand">
-        <span>MY PORTFOLIO</span>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link active" aria-current="page">
+          <i data-lucide="home"></i>
+          <span>Home</span>
+        </a>
+        <a href="activities.html" class="nav-link">
+          <i data-lucide="file-text"></i>
+          <span>Activities</span>
+        </a>
+        <a href="certificates.html" class="nav-link">
+          <i data-lucide="award"></i>
+          <span>Certificates</span>
+        </a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" aria-pressed="true">
+          <i data-lucide="sun" class="icon-sun"></i>
+          <i data-lucide="moon" class="icon-moon"></i>
+        </button>
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <i data-lucide="menu" class="icon-menu"></i>
+          <i data-lucide="x" class="icon-close"></i>
+        </button>
       </div>
+    </div>
 
-      <!-- Navigation Categories -->
-      <nav class="sidebar-nav-container">
-        
-        <!-- Main Navigation Group -->
-        <div class="nav-group">
-          <div class="nav-group-title">Main</div>
-          <a href="index.html" class="nav-item active">
-            <i data-lucide="home"></i>
-            <span>Home</span>
+    <!-- Mobile Hamburger Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer">
+      <div class="mobile-drawer-inner">
+        <nav class="mobile-nav-list" aria-label="Mobile Navigation">
+          <a href="index.html" class="mobile-nav-link active" aria-current="page">
+            <span class="mobile-nav-link-left"><i data-lucide="home"></i><span>Home</span></span>
+            <i data-lucide="arrow-up-right"></i>
           </a>
-          
-          <a href="activities.html" class="nav-item">
-            <i data-lucide="briefcase"></i>
-            <span>My Work</span>
+          <a href="activities.html" class="mobile-nav-link">
+            <span class="mobile-nav-link-left"><i data-lucide="file-text"></i><span>Activities</span></span>
+            <i data-lucide="arrow-up-right"></i>
           </a>
+          <a href="certificates.html" class="mobile-nav-link">
+            <span class="mobile-nav-link-left"><i data-lucide="award"></i><span>Certificates</span></span>
+            <i data-lucide="arrow-up-right"></i>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
 
-          <a href="certificates.html" class="nav-item">
-            <i data-lucide="award"></i>
-            <span>My Certificates</span>
+  <main class="page-main">
+    <div class="container">
+
+      <!-- Hero Section -->
+      <section class="hero-section" id="hero">
+        <div class="hero-content" data-reveal>
+          <span class="status-pill">
+            <span class="status-dot"></span>
+            BSIT 4TH YEAR · OPEN TO IT OPPORTUNITIES
+          </span>
+
+          <h1 class="hero-title">
+            Louise Victor L. Bello
+            <span class="hero-role">IT Practitioner &amp; AI-Augmented Systems Builder</span>
+          </h1>
+
+          <p class="hero-bio">
+            Bachelor of Science in Information Technology student at JH Cerilles State College focused on practical web and mobile development, hardware and network diagnostics, and responsible Generative AI workflows. Driven by continuous learning, clean execution, and real-world problem solving.
+          </p>
+
+          <div class="hero-actions">
+            <a href="certificates.html" class="btn btn-primary">
+              <i data-lucide="award"></i>
+              <span>View Certificates</span>
+            </a>
+            <button type="button"
+                    class="btn btn-secondary"
+                    id="open-application-letter-btn"
+                    data-pdf="assets/Bello Application Letter.pdf"
+                    data-title="Application Letter — Louise Victor L. Bello"
+                    data-category="Career Document"
+                    data-date="Oct 4, 2026"
+                    data-download="Bello Application Letter.pdf">
+              <i data-lucide="file-check-2"></i>
+              <span>Application Letter</span>
+            </button>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <span class="metric-value">13</span>
+              <span class="metric-label">Verified Certificates</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-value">05</span>
+              <span class="metric-label">Reflections &amp; Docs</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-value">2026</span>
+              <span class="metric-label">BSIT Candidate</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual" data-reveal style="--reveal-delay: 120ms;">
+          <div class="portrait-card">
+            <img src="image.jpg"
+                 alt="Portrait of Louise Victor L. Bello"
+                 class="hero-photo"
+                 width="400"
+                 height="533"
+                 fetchpriority="high"
+                 loading="eager"
+                 onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22533%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23111827%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-size=%2248%22 font-weight=%22700%22 fill=%22%236366F1%22>LB</text></svg>';">
+
+            <div class="portrait-chip">
+              <div class="portrait-chip-info">
+                <span class="portrait-chip-title">JH Cerilles State College</span>
+                <span class="portrait-chip-sub">Guipos, Zamboanga del Sur</span>
+              </div>
+              <img src="assets/jhcsc-logo.png" alt="J.H. Cerilles State College Logo" class="portrait-chip-logo" width="44" height="44" loading="eager">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bento Grid: Core Focus Areas -->
+      <section class="bento-section" id="focus-areas">
+        <div class="section-head" data-reveal>
+          <div>
+            <h2 class="section-heading">Technical Focus &amp; Capabilities</h2>
+          </div>
+          <a href="activities.html" class="card-link">
+            <span>Explore Reflections</span>
+            <i data-lucide="arrow-right"></i>
           </a>
         </div>
 
-      </nav>
-    </aside>
+        <div class="bento-grid">
 
-    <!-- Main Content Pane -->
-    <main class="main-content">
-      <div class="content-wrapper">
-        
-        <!-- Hero Section (Matches Screenshot Format: Photo Left, Content Right) -->
-        <section id="home" class="hero-section">
-          
-          <!-- Left side: Photo & Social Links -->
-          <div class="hero-image-col">
-            <div class="hero-portrait-card">
-              <img src="image.jpg" alt="Portrait of Louise Victor L. Bello" class="hero-avatar" width="200" height="266" fetchpriority="high" loading="eager" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22220%22 height=%22220%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23EAEFEA%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-size=%2224%22 fill=%22%234F6F52%22>CMJ</text></svg>';">
-            </div>
-
-          </div>
-
-          <!-- Right side: Text & Details -->
-          <div class="hero-text-col">
-            <span class="hero-badge">STUDENT DEVELOPER</span>
-            <h2 class="hero-name-heading">
-            Louise Victor L. Bello
-            </h2>
-            
-            <!-- Bio text matching screenshot exactly -->
-            <div class="hero-bio-container">
-              <p class="hero-bio-p">
-                I am a BSIT student who enjoys learning and improving my skills in technology. I like creating useful systems and trying new ideas. Every project I work on helps me gain experience, solve problems, and become a better developer.
-              </p>
-              <p class="hero-bio-p">
-                And I keep learning new and adding up more new skills from the Projects and activities in it. Through it, learning the from the flaws, knowledge from everything, developing more on me as an IT student.
-              </p>
-            </div>
-
-          </div>
-
-        </section>
-
-        <!-- Quick Stats Widget -->
-        <section class="stats-section">
-          <div class="stats-grid">
-            
-            <div class="stat-card dashboard-card">
-              <div class="stat-icon-wrapper">
-                <i data-lucide="user"></i>
-              </div>
-              <div class="stat-label">About me</div>
-            </div>
-
-            <div class="stat-card dashboard-card">
-              <div class="stat-icon-wrapper">
+          <!-- Bento 1: AI Literacy & Prompting -->
+          <article class="glass-card bento-card bento-span-7" data-reveal style="--reveal-delay: 40ms;">
+            <div class="bento-top">
+              <div class="bento-icon">
                 <i data-lucide="sparkles"></i>
               </div>
-              <div class="stat-label">My Hobbies and Skills</div>
+              <span class="tag tag-accent">05 Credentials</span>
             </div>
+            <h3 class="bento-title">AI Literacy &amp; Prompting</h3>
+            <p class="bento-desc">
+              Applying structured prompt engineering, generative AI optimization, and responsible verification practices to accelerate software builds, technical documentation, and everyday IT productivity.
+            </p>
+            <div class="tag-list">
+              <span class="tag">Prompt Engineering</span>
+              <span class="tag">Generative AI</span>
+              <span class="tag">AI Literacy</span>
+              <span class="tag">Responsible Use</span>
+            </div>
+            <div class="bento-footer">
+              <a href="certificates.html" class="card-link">
+                <span>View Certificates</span>
+                <i data-lucide="arrow-right"></i>
+              </a>
+            </div>
+          </article>
 
-            <div class="stat-card dashboard-card">
-              <div class="stat-icon-wrapper">
-                <i data-lucide="mail"></i>
+          <!-- Bento 2: Hardware & Networking -->
+          <article class="glass-card bento-card bento-span-5" data-reveal style="--reveal-delay: 100ms;">
+            <div class="bento-top">
+              <div class="bento-icon cyan">
+                <i data-lucide="cpu"></i>
               </div>
-              <div class="stat-label">Contact Me</div>
+              <span class="tag tag-cyan">04 Credentials</span>
             </div>
+            <h3 class="bento-title">Hardware &amp; Networking</h3>
+            <p class="bento-desc">
+              Hands-on foundation in PC hardware diagnostics, upgrade support, endpoint management, and initial router/switch configuration trained through Cisco Networking Academy.
+            </p>
+            <div class="tag-list">
+              <span class="tag">Cisco NetAcad</span>
+              <span class="tag">Hardware Support</span>
+              <span class="tag">Networking</span>
+              <span class="tag">DIY Repair</span>
+            </div>
+            <div class="bento-footer">
+              <a href="certificates.html" class="card-link">
+                <span>View Hardware Certs</span>
+                <i data-lucide="arrow-right"></i>
+              </a>
+            </div>
+          </article>
 
-          </div>
-        </section>
+          <!-- Bento 3: Professional Soft Skills -->
+          <article class="glass-card bento-card bento-span-5" data-reveal style="--reveal-delay: 140ms;">
+            <div class="bento-top">
+              <div class="bento-icon cyan">
+                <i data-lucide="users"></i>
+              </div>
+              <span class="tag tag-cyan">04 Credentials</span>
+            </div>
+            <h3 class="bento-title">Professional Soft Skills</h3>
+            <p class="bento-desc">
+              Stakeholder alignment, clear technical communication, career strategy, and entrepreneurial mindset built through seminars, reflective practice, and collaborative capstone work.
+            </p>
+            <div class="tag-list">
+              <span class="tag">Stakeholder Engagement</span>
+              <span class="tag">Communication</span>
+              <span class="tag">Career Strategy</span>
+            </div>
+            <div class="bento-footer">
+              <a href="certificates.html" class="card-link">
+                <span>View Soft Skill Certs</span>
+                <i data-lucide="arrow-right"></i>
+              </a>
+            </div>
+          </article>
 
+          <!-- Bento 4: Dev Stack & Recruiter Snapshot -->
+          <article class="glass-card bento-card bento-span-7" data-reveal style="--reveal-delay: 180ms;">
+            <div class="bento-top">
+              <div class="bento-icon">
+                <i data-lucide="code-2"></i>
+              </div>
+              <span class="tag tag-accent">Web &amp; Mobile Stack</span>
+            </div>
+            <h3 class="bento-title">Development Toolkit &amp; Recruiter Snapshot</h3>
+            <p class="bento-desc">
+              Building responsive web interfaces and practical cross-platform systems using modern web standards, relational databases, and mobile frameworks.
+            </p>
+            <div class="tag-list">
+              <span class="tag">PHP</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">HTML5 / CSS3</span>
+              <span class="tag">Flutter</span>
+              <span class="tag">Java</span>
+              <span class="tag">MySQL</span>
+            </div>
+            <div class="bento-footer">
+              <div class="bento-btn-group">
+                <button type="button" class="btn btn-secondary btn-sm info-trigger-btn" data-info="about">
+                  <i data-lucide="user"></i>
+                  <span>Profile &amp; Bio</span>
+                </button>
+                <button type="button" class="btn btn-ghost btn-sm info-trigger-btn" data-info="contact">
+                  <i data-lucide="mail"></i>
+                  <span>Contact Info</span>
+                </button>
+              </div>
+              <a href="https://github.com/louisevictoebello-spec" target="_blank" rel="noopener noreferrer" class="card-link">
+                <span>GitHub</span>
+                <i data-lucide="external-link"></i>
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-copy">&copy; 2026 Louise Victor L. Bello. Built for clarity &amp; speed.</p>
+        <p class="footer-meta">Poblacion, Guipos, Zamboanga del Sur · BSIT Portfolio</p>
       </div>
-    </main>
+    </div>
+  </footer>
 
-  </div>
-
-  <!-- Modal Popup Overlay (Quick Stats) -->
-  <div id="stat-modal" class="modal-overlay">
+  <!-- Profile / Contact Info Modal -->
+  <div id="info-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="info-modal-title">
     <div class="modal-card">
       <header class="modal-header">
-        <h3 id="modal-title">About Me</h3>
-        <button id="modal-close" class="modal-close-btn" aria-label="Close Pop-up">
+        <div class="modal-title-group">
+          <h3 id="info-modal-title" class="modal-title">Profile Details</h3>
+        </div>
+        <button type="button" id="info-modal-close" class="icon-btn" aria-label="Close modal">
           <i data-lucide="x"></i>
         </button>
       </header>
-      <div id="modal-content" class="modal-content-area">
-        <!-- Dynamic content injected via JavaScript -->
-      </div>
+      <div id="info-modal-body" class="modal-body"></div>
     </div>
   </div>
 
-  <!-- Lucide CDN (async + defer to avoid render-blocking) -->
-  <script src="https://unpkg.com/lucide@1.61.0/dist/umd/lucide.min.js" async defer></script>
-  
-  <!-- Interactive Script -->
-  <script src="app.js" defer></script>
+  <!-- Shared PDF Preview Modal (Application Letter) -->
+  <div id="pdf-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="pdf-modal-title">
+    <div class="modal-card pdf-modal-card">
+      <header class="modal-header">
+        <div class="modal-title-group">
+          <h3 id="pdf-modal-title" class="modal-title">Document Preview</h3>
+          <div class="modal-meta-row" id="pdf-modal-meta"></div>
+        </div>
+        <button type="button" id="pdf-modal-close" class="icon-btn" aria-label="Close PDF preview">
+          <i data-lucide="x"></i>
+        </button>
+      </header>
+      <div class="pdf-viewport" id="pdf-modal-viewport"></div>
+      <footer class="modal-footer">
+        <span class="result-count" id="pdf-modal-pages">PDF Document</span>
+        <div class="modal-footer-actions">
+          <a id="pdf-modal-open" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
+            <i data-lucide="external-link"></i>
+            <span>Open Tab</span>
+          </a>
+          <a id="pdf-modal-download" href="#" download class="btn btn-primary btn-sm">
+            <i data-lucide="download"></i>
+            <span>Download PDF</span>
+          </a>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@1.61.0/dist/umd/lucide.min.js" defer></script>
+  <script src="app.js?v=3" defer></script>
 </body>
 </html>

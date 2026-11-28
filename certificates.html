@@ -1,480 +1,707 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Certificates &amp; Achievements - Portfolio of Louise Victor L. Bello">
-  <title>My Certificates - Portfolio</title>
+  <meta name="description" content="Verified certificates and credentials of Louise Victor L. Bello.">
+  <title>Certificates | Louise Victor L. Bello</title>
 
-  <!-- Preconnect to external origins for faster resource loading -->
+  <script>
+    (function(){document.documentElement.classList.add('js-ready');try{var t=localStorage.getItem('portfolio-theme-v2');document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://unpkg.com">
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Google Fonts: Non-render-blocking load -->
-  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"></noscript>
-
-  <!-- CSS Stylesheet -->
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 
-  <div class="app-container">
-    
-    <!-- Mobile Top Header -->
-    <header class="mobile-header">
-      <div class="mobile-brand">My Portfolio</div>
-      <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Navigation Menu">
-        <i data-lucide="menu"></i>
-      </button>
-    </header>
+  <!-- Sticky Glass Navbar -->
+  <header class="site-header" id="site-header">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand" aria-label="My Portfolio Home">
+        <span class="brand-mark">LB</span>
+        <span class="brand-name">My Portfolio</span>
+        <span class="brand-tag">BSIT</span>
+      </a>
 
-    <!-- Sidebar Navigation -->
-    <aside class="sidebar">
-      <!-- Sidebar Header Brand -->
-      <div class="sidebar-brand">
-        <span>MY PORTFOLIO</span>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">
+          <i data-lucide="home"></i>
+          <span>Home</span>
+        </a>
+        <a href="activities.html" class="nav-link">
+          <i data-lucide="file-text"></i>
+          <span>Activities</span>
+        </a>
+        <a href="certificates.html" class="nav-link active" aria-current="page">
+          <i data-lucide="award"></i>
+          <span>Certificates</span>
+        </a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" aria-pressed="true">
+          <i data-lucide="sun" class="icon-sun"></i>
+          <i data-lucide="moon" class="icon-moon"></i>
+        </button>
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <i data-lucide="menu" class="icon-menu"></i>
+          <i data-lucide="x" class="icon-close"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <div class="mobile-drawer-inner">
+        <nav class="mobile-nav-list" aria-label="Mobile Navigation">
+          <a href="index.html" class="mobile-nav-link">
+            <span class="mobile-nav-link-left"><i data-lucide="home"></i><span>Home</span></span>
+            <i data-lucide="arrow-up-right"></i>
+          </a>
+          <a href="activities.html" class="mobile-nav-link">
+            <span class="mobile-nav-link-left"><i data-lucide="file-text"></i><span>Activities</span></span>
+            <i data-lucide="arrow-up-right"></i>
+          </a>
+          <a href="certificates.html" class="mobile-nav-link active" aria-current="page">
+            <span class="mobile-nav-link-left"><i data-lucide="award"></i><span>Certificates</span></span>
+            <i data-lucide="arrow-up-right"></i>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container">
+
+      <!-- Page Header -->
+      <div class="page-header" data-reveal>
+        <h1 class="page-title">Certificates</h1>
+        <p class="page-subtitle">
+          A curated record of completed courses, seminars, and industry credentials covering Generative AI, Cisco Hardware &amp; Networking, and Business Soft Skills.
+        </p>
       </div>
 
-      <!-- Navigation Categories -->
-      <nav class="sidebar-nav-container">
-        
-        <!-- Main Navigation Group -->
-        <div class="nav-group">
-          <div class="nav-group-title">Main</div>
-          <a href="index.html" class="nav-item">
-            <i data-lucide="home"></i>
-            <span>Home</span>
-          </a>
-          
-          <a href="activities.html" class="nav-item">
-            <i data-lucide="briefcase"></i>
-            <span>My Work</span>
-          </a>
+      <!-- Sort Toolbar -->
+      <div class="toolbar" data-reveal style="--reveal-delay: 60ms;">
+        <span class="result-count" id="cert-result-count">13 Verified Certificates</span>
 
-          <a href="certificates.html" class="nav-item active">
-            <i data-lucide="award"></i>
-            <span>My Certificates</span>
-          </a>
-        </div>
-
-      </nav>
-    </aside>
-
-    <!-- Main Content Pane -->
-    <main class="main-content">
-      <div class="content-wrapper" style="gap: 20px;">
-        
-        <!-- Section Header / Sorting -->
-        <div class="section-row-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0; flex-wrap: wrap; gap: 16px; width: 100%;">
-          <div class="section-header-left">
-            <h2 class="section-title">My Certificates</h2>
-          </div>
-
-          <!-- Sort control dropdown -->
-          <div class="sort-container" style="display: flex; align-items: center; gap: 8px;">
-            <label for="certificates-sort"
-              style="font-size: 0.82rem; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px;">Sort by:</label>
-            <div style="position: relative; min-width: 140px;">
-              <select id="certificates-sort"
-                style="width: 100%; padding: 8px 32px 8px 12px; font-size: 0.9rem; font-weight: 600; color: var(--text-primary); background-color: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; appearance: none; -webkit-appearance: none; cursor: pointer; transition: border-color var(--transition-fast);">
+        <div class="toolbar-right">
+          <div class="sort-control">
+            <label for="certificates-sort" class="sort-label">Sort</label>
+            <div class="select-wrap">
+              <select id="certificates-sort" class="sort-select">
                 <option value="default">Default</option>
-                <option value="latest">Latest</option>
-                <option value="oldest">Oldest</option>
-                <option value="az">Title A-Z</option>
+                <option value="latest">Latest First</option>
+                <option value="oldest">Oldest First</option>
+                <option value="az">Title A–Z</option>
               </select>
-              <i data-lucide="chevron-down"
-                style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--text-secondary); pointer-events: none;"></i>
+              <i data-lucide="chevron-down"></i>
             </div>
           </div>
         </div>
+      </div>
 
-        <!-- Certificates Grid -->
-        <section id="certificates" class="certificates-section">
-          <div class="cert-cards-grid" id="cert-cards-grid">
+      <!-- Uniform Certificate Cards Grid -->
+      <section aria-label="Certificate cards">
+        <div class="cert-grid" id="cert-cards-grid">
 
-            <!-- Certificate Card 1 -->
-            <div class="cert-card"
-                 data-img="assets/ClassOf2026__issued(BELLO).pdf"
+          <!-- 1 -->
+          <article class="cert-card"
+                   data-reveal
+                   data-date="2026-09-14"
+                   data-title="Introduction to AI Literacy and Responsible Use">
+            <div class="cert-preview view-cert-trigger"
+                 role="button"
+                 tabindex="0"
+                 aria-label="Preview Introduction to AI Literacy and Responsible Use"
+                 data-pdf="assets/ClassOf2026__issued(BELLO).pdf"
                  data-title="Introduction to AI Literacy and Responsible Use"
                  data-issuer="JH Cerilles State College"
-                 data-date="2026-09-14">
-              <div class="cert-card-preview">
-                <canvas class="cert-thumb-canvas" data-pdf="assets/ClassOf2026__issued(BELLO).pdf"></canvas>
-                <div class="cert-thumb-fallback"><i data-lucide="award"></i></div>
+                 data-date="Sep 14, 2026"
+                 data-download="ClassOf2026__issued(BELLO).pdf">
+              <canvas class="cert-thumb-canvas" data-pdf="assets/ClassOf2026__issued(BELLO).pdf"></canvas>
+              <div class="cert-thumb-fallback"><i data-lucide="award"></i></div>
+            </div>
+            <div class="cert-body">
+              <div class="cert-meta-top">
+                <span>Completion</span>
+                <span class="cert-date"><i data-lucide="calendar"></i> Sep 14, 2026</span>
               </div>
-              <div class="cert-card-body">
-                <span class="cert-card-label">Certificate of Completion</span>
-                <h3 class="cert-card-title">Introduction to AI Literacy and Responsible Use</h3>
-                <div class="cert-card-date">
-                  <i data-lucide="calendar"></i>
-                  <span>Sep 14, 2026</span>
-                </div>
-                <button class="cert-card-btn view-cert-btn"
-                        data-img="assets/ClassOf2026__issued(BELLO).pdf"
+              <h2 class="cert-title">Introduction to AI Literacy and Responsible Use</h2>
+              <p class="cert-issuer"><i data-lucide="building-2"></i> JH Cerilles State College</p>
+              <div class="cert-actions">
+                <button type="button"
+                        class="btn btn-primary btn-sm view-cert-btn"
+                        data-pdf="assets/ClassOf2026__issued(BELLO).pdf"
                         data-title="Introduction to AI Literacy and Responsible Use"
                         data-issuer="JH Cerilles State College"
-                        data-date="Sep 14, 2026">
-                  View Certificate →
+                        data-date="Sep 14, 2026"
+                        data-download="ClassOf2026__issued(BELLO).pdf">
+                  <i data-lucide="eye"></i>
+                  <span>Preview</span>
                 </button>
+                <a href="assets/ClassOf2026__issued(BELLO).pdf" download="ClassOf2026__issued(BELLO).pdf" class="icon-btn" aria-label="Download Introduction to AI Literacy and Responsible Use">
+                  <i data-lucide="download"></i>
+                </a>
               </div>
             </div>
+          </article>
 
-            <!-- Certificate Card 2 -->
-            <div class="cert-card"
-                 data-img="assets/Build_Your_Resume_with_AI_certificate_louisevictoebello-gmail-com_9be4f14d-8ede-4230-8ac6-32a0ef6bd262.pdf"
+          <!-- 2 -->
+          <article class="cert-card"
+                   data-reveal
+                   data-date="2026-09-10"
+                   data-title="Build Your Resume with AI">
+            <div class="cert-preview view-cert-trigger"
+                 role="button"
+                 tabindex="0"
+                 aria-label="Preview Build Your Resume with AI"
+                 data-pdf="assets/Build_Your_Resume_with_AI_certificate_louisevictoebello-gmail-com_9be4f14d-8ede-4230-8ac6-32a0ef6bd262.pdf"
                  data-title="Build Your Resume with AI"
-                 data-date="2026-09-10">
-              <div class="cert-card-preview">
-                <canvas class="cert-thumb-canvas" data-pdf="assets/Build_Your_Resume_with_AI_certificate_louisevictoebello-gmail-com_9be4f14d-8ede-4230-8ac6-32a0ef6bd262.pdf"></canvas>
-                <div class="cert-thumb-fallback"><i data-lucide="sparkles"></i></div>
+                 data-issuer="Verified Certificate"
+                 data-date="Sep 10, 2026"
+                 data-download="Build_Your_Resume_with_AI_certificate.pdf">
+              <canvas class="cert-thumb-canvas" data-pdf="assets/Build_Your_Resume_with_AI_certificate_louisevictoebello-gmail-com_9be4f14d-8ede-4230-8ac6-32a0ef6bd262.pdf"></canvas>
+              <div class="cert-thumb-fallback"><i data-lucide="sparkles"></i></div>
+            </div>
+            <div class="cert-body">
+              <div class="cert-meta-top">
+                <span>Completion</span>
+                <span class="cert-date"><i data-lucide="calendar"></i> Sep 10, 2026</span>
               </div>
-              <div class="cert-card-body">
-                <span class="cert-card-label">Certificate of Completion</span>
-                <h3 class="cert-card-title">Build Your Resume with AI</h3>
-                <div class="cert-card-date">
-                  <i data-lucide="calendar"></i>
-                  <span>Sep 10, 2026</span>
-                </div>
-                <button class="cert-card-btn view-cert-btn"
-                        data-img="assets/Build_Your_Resume_with_AI_certificate_louisevictoebello-gmail-com_9be4f14d-8ede-4230-8ac6-32a0ef6bd262.pdf"
+              <h2 class="cert-title">Build Your Resume with AI</h2>
+              <p class="cert-issuer"><i data-lucide="badge-check"></i> Verified Certificate</p>
+              <div class="cert-actions">
+                <button type="button"
+                        class="btn btn-primary btn-sm view-cert-btn"
+                        data-pdf="assets/Build_Your_Resume_with_AI_certificate_louisevictoebello-gmail-com_9be4f14d-8ede-4230-8ac6-32a0ef6bd262.pdf"
                         data-title="Build Your Resume with AI"
+                        data-issuer="Verified Certificate"
                         data-date="Sep 10, 2026"
                         data-download="Build_Your_Resume_with_AI_certificate.pdf">
-                  View Certificate →
+                  <i data-lucide="eye"></i>
+                  <span>Preview</span>
                 </button>
+                <a href="assets/Build_Your_Resume_with_AI_certificate_louisevictoebello-gmail-com_9be4f14d-8ede-4230-8ac6-32a0ef6bd262.pdf" download="Build_Your_Resume_with_AI_certificate.pdf" class="icon-btn" aria-label="Download Build Your Resume with AI">
+                  <i data-lucide="download"></i>
+                </a>
               </div>
             </div>
+          </article>
 
-            <!-- Certificate Card 3 -->
-            <div class="cert-card"
-                 data-img="assets/Networking_Devices_and_Initial_Configuration_certificate_louisevictoebello-gmail-com_2bde1a4d-f52a-4fe2-8d81-a2d8114d3bc4.pdf"
-                 data-title="Networking Devices & Initial Configuration"
-                 data-date="2026-09-17">
-              <div class="cert-card-preview">
-                <canvas class="cert-thumb-canvas" data-pdf="assets/Networking_Devices_and_Initial_Configuration_certificate_louisevictoebello-gmail-com_2bde1a4d-f52a-4fe2-8d81-a2d8114d3bc4.pdf"></canvas>
-                <div class="cert-thumb-fallback"><i data-lucide="network"></i></div>
+          <!-- 3 -->
+          <article class="cert-card"
+                   data-reveal
+                   data-date="2026-09-17"
+                   data-title="Networking Devices &amp; Initial Configuration">
+            <div class="cert-preview view-cert-trigger"
+                 role="button"
+                 tabindex="0"
+                 aria-label="Preview Networking Devices and Initial Configuration"
+                 data-pdf="assets/Networking_Devices_and_Initial_Configuration_certificate_louisevictoebello-gmail-com_2bde1a4d-f52a-4fe2-8d81-a2d8114d3bc4.pdf"
+                 data-title="Networking Devices &amp; Initial Configuration"
+                 data-issuer="Verified Certificate"
+                 data-date="Sep 17, 2026"
+                 data-download="Networking_Devices_and_Initial_Configuration_certificate.pdf">
+              <canvas class="cert-thumb-canvas" data-pdf="assets/Networking_Devices_and_Initial_Configuration_certificate_louisevictoebello-gmail-com_2bde1a4d-f52a-4fe2-8d81-a2d8114d3bc4.pdf"></canvas>
+              <div class="cert-thumb-fallback"><i data-lucide="network"></i></div>
+            </div>
+            <div class="cert-body">
+              <div class="cert-meta-top">
+                <span>Completion</span>
+                <span class="cert-date"><i data-lucide="calendar"></i> Sep 17, 2026</span>
               </div>
-              <div class="cert-card-body">
-                <span class="cert-card-label">Certificate of Completion</span>
-                <h3 class="cert-card-title">Networking Devices &amp; Initial Configuration</h3>
-                <div class="cert-card-date">
-                  <i data-lucide="calendar"></i>
-                  <span>Sep 17, 2026</span>
-                </div>
-                <button class="cert-card-btn view-cert-btn"
-                        data-img="assets/Networking_Devices_and_Initial_Configuration_certificate_louisevictoebello-gmail-com_2bde1a4d-f52a-4fe2-8d81-a2d8114d3bc4.pdf"
-                        data-title="Networking Devices & Initial Configuration"
+              <h2 class="cert-title">Networking Devices &amp; Initial Configuration</h2>
+              <p class="cert-issuer"><i data-lucide="badge-check"></i> Verified Certificate</p>
+              <div class="cert-actions">
+                <button type="button"
+                        class="btn btn-primary btn-sm view-cert-btn"
+                        data-pdf="assets/Networking_Devices_and_Initial_Configuration_certificate_louisevictoebello-gmail-com_2bde1a4d-f52a-4fe2-8d81-a2d8114d3bc4.pdf"
+                        data-title="Networking Devices &amp; Initial Configuration"
+                        data-issuer="Verified Certificate"
                         data-date="Sep 17, 2026"
                         data-download="Networking_Devices_and_Initial_Configuration_certificate.pdf">
-                  View Certificate →
+                  <i data-lucide="eye"></i>
+                  <span>Preview</span>
                 </button>
+                <a href="assets/Networking_Devices_and_Initial_Configuration_certificate_louisevictoebello-gmail-com_2bde1a4d-f52a-4fe2-8d81-a2d8114d3bc4.pdf" download="Networking_Devices_and_Initial_Configuration_certificate.pdf" class="icon-btn" aria-label="Download Networking Devices &amp; Initial Configuration">
+                  <i data-lucide="download"></i>
+                </a>
               </div>
             </div>
+          </article>
 
-            <!-- Certificate Card 4 -->
-            <div class="cert-card"
-                 data-img="assets/Certificate_of_Participation_SoftSkill Seminar.pdf"
+          <!-- 4 -->
+          <article class="cert-card"
+                   data-reveal
+                   data-date="2026-09-25"
+                   data-title="Certificate of Participation – Soft Skills Seminar">
+            <div class="cert-preview view-cert-trigger"
+                 role="button"
+                 tabindex="0"
+                 aria-label="Preview Certificate of Participation – Soft Skills Seminar"
+                 data-pdf="assets/Certificate_of_Participation_SoftSkill Seminar.pdf"
                  data-title="Certificate of Participation – Soft Skills Seminar"
-                 data-date="2026-09-25">
-              <div class="cert-card-preview">
-                <canvas class="cert-thumb-canvas" data-pdf="assets/Certificate_of_Participation_SoftSkill Seminar.pdf"></canvas>
-                <div class="cert-thumb-fallback"><i data-lucide="users"></i></div>
+                 data-issuer="Verified Certificate"
+                 data-date="Sep 25, 2026"
+                 data-download="Certificate_of_Participation_SoftSkill Seminar.pdf">
+              <canvas class="cert-thumb-canvas" data-pdf="assets/Certificate_of_Participation_SoftSkill Seminar.pdf"></canvas>
+              <div class="cert-thumb-fallback"><i data-lucide="users"></i></div>
+            </div>
+            <div class="cert-body">
+              <div class="cert-meta-top">
+                <span>Participation</span>
+                <span class="cert-date"><i data-lucide="calendar"></i> Sep 25, 2026</span>
               </div>
-              <div class="cert-card-body">
-                <span class="cert-card-label">Certificate of Participation</span>
-                <h3 class="cert-card-title">Certificate of Participation – Soft Skills Seminar</h3>
-                <div class="cert-card-date">
-                  <i data-lucide="calendar"></i>
-                  <span>Sep 25, 2026</span>
-                </div>
-                <button class="cert-card-btn view-cert-btn"
-                        data-img="assets/Certificate_of_Participation_SoftSkill Seminar.pdf"
+              <h2 class="cert-title">Certificate of Participation – Soft Skills Seminar</h2>
+              <p class="cert-issuer"><i data-lucide="badge-check"></i> Verified Certificate</p>
+              <div class="cert-actions">
+                <button type="button"
+                        class="btn btn-primary btn-sm view-cert-btn"
+                        data-pdf="assets/Certificate_of_Participation_SoftSkill Seminar.pdf"
                         data-title="Certificate of Participation – Soft Skills Seminar"
+                        data-issuer="Verified Certificate"
                         data-date="Sep 25, 2026"
                         data-download="Certificate_of_Participation_SoftSkill Seminar.pdf">
-                  View Certificate →
+                  <i data-lucide="eye"></i>
+                  <span>Preview</span>
                 </button>
+                <a href="assets/Certificate_of_Participation_SoftSkill Seminar.pdf" download="Certificate_of_Participation_SoftSkill Seminar.pdf" class="icon-btn" aria-label="Download Soft Skills Seminar Certificate">
+                  <i data-lucide="download"></i>
+                </a>
               </div>
             </div>
+          </article>
 
-            <!-- Certificate Card 5 -->
-            <div class="cert-card"
-                 data-img="assets/AI_Power_User_Launchpad_certificate_louisevictoebello-gmail-com_bb7c6854-166e-4b43-aa68-da651f20888f.pdf"
+          <!-- 5 -->
+          <article class="cert-card"
+                   data-reveal
+                   data-date="2026-09-24"
+                   data-title="AI Power User Launchpad">
+            <div class="cert-preview view-cert-trigger"
+                 role="button"
+                 tabindex="0"
+                 aria-label="Preview AI Power User Launchpad"
+                 data-pdf="assets/AI_Power_User_Launchpad_certificate_louisevictoebello-gmail-com_bb7c6854-166e-4b43-aa68-da651f20888f.pdf"
                  data-title="AI Power User Launchpad"
-                 data-date="2026-09-24">
-              <div class="cert-card-preview">
-                <canvas class="cert-thumb-canvas" data-pdf="assets/AI_Power_User_Launchpad_certificate_louisevictoebello-gmail-com_bb7c6854-166e-4b43-aa68-da651f20888f.pdf"></canvas>
-                <div class="cert-thumb-fallback"><i data-lucide="rocket"></i></div>
+                 data-issuer="Verified Certificate"
+                 data-date="Sep 24, 2026"
+                 data-download="AI_Power_User_Launchpad_certificate.pdf">
+              <canvas class="cert-thumb-canvas" data-pdf="assets/AI_Power_User_Launchpad_certificate_louisevictoebello-gmail-com_bb7c6854-166e-4b43-aa68-da651f20888f.pdf"></canvas>
+              <div class="cert-thumb-fallback"><i data-lucide="rocket"></i></div>
+            </div>
+            <div class="cert-body">
+              <div class="cert-meta-top">
+                <span>Completion</span>
+                <span class="cert-date"><i data-lucide="calendar"></i> Sep 24, 2026</span>
               </div>
-              <div class="cert-card-body">
-                <span class="cert-card-label">Certificate of Completion</span>
-                <h3 class="cert-card-title">AI Power User Launchpad</h3>
-                <div class="cert-card-date">
-                  <i data-lucide="calendar"></i>
-                  <span>Sep 24, 2026</span>
-                </div>
-                <button class="cert-card-btn view-cert-btn"
-                        data-img="assets/AI_Power_User_Launchpad_certificate_louisevictoebello-gmail-com_bb7c6854-166e-4b43-aa68-da651f20888f.pdf"
+              <h2 class="cert-title">AI Power User Launchpad</h2>
+              <p class="cert-issuer"><i data-lucide="badge-check"></i> Verified Certificate</p>
+              <div class="cert-actions">
+                <button type="button"
+                        class="btn btn-primary btn-sm view-cert-btn"
+                        data-pdf="assets/AI_Power_User_Launchpad_certificate_louisevictoebello-gmail-com_bb7c6854-166e-4b43-aa68-da651f20888f.pdf"
                         data-title="AI Power User Launchpad"
+                        data-issuer="Verified Certificate"
                         data-date="Sep 24, 2026"
                         data-download="AI_Power_User_Launchpad_certificate.pdf">
-                  View Certificate →
+                  <i data-lucide="eye"></i>
+                  <span>Preview</span>
                 </button>
+                <a href="assets/AI_Power_User_Launchpad_certificate_louisevictoebello-gmail-com_bb7c6854-166e-4b43-aa68-da651f20888f.pdf" download="AI_Power_User_Launchpad_certificate.pdf" class="icon-btn" aria-label="Download AI Power User Launchpad">
+                  <i data-lucide="download"></i>
+                </a>
               </div>
             </div>
+          </article>
 
-            <!-- Certificate Card 6 -->
-            <div class="cert-card"
-                 data-img="assets/Hardware_and_Upgrade_Support_certificate_louisevictoebello-gmail-com_937ceae7-72d4-439b-8ffe-9d4bfe199cc2.pdf"
+          <!-- 6 -->
+          <article class="cert-card"
+                   data-reveal
+                   data-date="2026-09-30"
+                   data-title="Hardware and Upgrade Support">
+            <div class="cert-preview view-cert-trigger"
+                 role="button"
+                 tabindex="0"
+                 aria-label="Preview Hardware and Upgrade Support"
+                 data-pdf="assets/Hardware_and_Upgrade_Support_certificate_louisevictoebello-gmail-com_937ceae7-72d4-439b-8ffe-9d4bfe199cc2.pdf"
                  data-title="Hardware and Upgrade Support"
-                 data-date="2026-09-30">
-              <div class="cert-card-preview">
-                <canvas class="cert-thumb-canvas" data-pdf="assets/Hardware_and_Upgrade_Support_certificate_louisevictoebello-gmail-com_937ceae7-72d4-439b-8ffe-9d4bfe199cc2.pdf"></canvas>
-                <div class="cert-thumb-fallback"><i data-lucide="wrench"></i></div>
+                 data-issuer="Verified Certificate"
+                 data-date="Sep 30, 2026"
+                 data-download="Hardware_and_Upgrade_Support_certificate.pdf">
+              <canvas class="cert-thumb-canvas" data-pdf="assets/Hardware_and_Upgrade_Support_certificate_louisevictoebello-gmail-com_937ceae7-72d4-439b-8ffe-9d4bfe199cc2.pdf"></canvas>
+              <div class="cert-thumb-fallback"><i data-lucide="wrench"></i></div>
+            </div>
+            <div class="cert-body">
+              <div class="cert-meta-top">
+                <span>Completion</span>
+                <span class="cert-date"><i data-lucide="calendar"></i> Sep 30, 2026</span>
               </div>
-              <div class="cert-card-body">
-                <span class="cert-card-label">Certificate of Completion</span>
-                <h3 class="cert-card-title">Hardware and Upgrade Support</h3>
-                <div class="cert-card-date">
-                  <i data-lucide="calendar"></i>
-                  <span>Sep 30, 2026</span>
-                </div>
-                <button class="cert-card-btn view-cert-btn"
-                        data-img="assets/Hardware_and_Upgrade_Support_certificate_louisevictoebello-gmail-com_937ceae7-72d4-439b-8ffe-9d4bfe199cc2.pdf"
+              <h2 class="cert-title">Hardware and Upgrade Support</h2>
+              <p class="cert-issuer"><i data-lucide="badge-check"></i> Verified Certificate</p>
+              <div class="cert-actions">
+                <button type="button"
+                        class="btn btn-primary btn-sm view-cert-btn"
+                        data-pdf="assets/Hardware_and_Upgrade_Support_certificate_louisevictoebello-gmail-com_937ceae7-72d4-439b-8ffe-9d4bfe199cc2.pdf"
                         data-title="Hardware and Upgrade Support"
+                        data-issuer="Verified Certificate"
                         data-date="Sep 30, 2026"
                         data-download="Hardware_and_Upgrade_Support_certificate.pdf">
-                  View Certificate →
+                  <i data-lucide="eye"></i>
+                  <span>Preview</span>
                 </button>
+                <a href="assets/Hardware_and_Upgrade_Support_certificate_louisevictoebello-gmail-com_937ceae7-72d4-439b-8ffe-9d4bfe199cc2.pdf" download="Hardware_and_Upgrade_Support_certificate.pdf" class="icon-btn" aria-label="Download Hardware and Upgrade Support">
+                  <i data-lucide="download"></i>
+                </a>
               </div>
             </div>
+          </article>
 
-            <!-- Certificate Card 7 -->
-            <div class="cert-card"
-                 data-img="assets/Engaging_Stakeholders_for_Success_certificate_louisevictoebello-gmail-com_c3e4977a-cc3f-4bc6-abb1-3532e0458709.pdf"
+          <!-- 7 -->
+          <article class="cert-card"
+                   data-reveal
+                   data-date="2026-09-30"
+                   data-title="Engaging Stakeholders for Success">
+            <div class="cert-preview view-cert-trigger"
+                 role="button"
+                 tabindex="0"
+                 aria-label="Preview Engaging Stakeholders for Success"
+                 data-pdf="assets/Engaging_Stakeholders_for_Success_certificate_louisevictoebello-gmail-com_c3e4977a-cc3f-4bc6-abb1-3532e0458709.pdf"
                  data-title="Engaging Stakeholders for Success"
-                 data-date="2026-09-30">
-              <div class="cert-card-preview">
-                <canvas class="cert-thumb-canvas" data-pdf="assets/Engaging_Stakeholders_for_Success_certificate_louisevictoebello-gmail-com_c3e4977a-cc3f-4bc6-abb1-3532e0458709.pdf"></canvas>
-                <div class="cert-thumb-fallback"><i data-lucide="handshake"></i></div>
+                 data-issuer="Verified Certificate"
+                 data-date="Sep 30, 2026"
+                 data-download="Engaging_Stakeholders_for_Success_certificate.pdf">
+              <canvas class="cert-thumb-canvas" data-pdf="assets/Engaging_Stakeholders_for_Success_certificate_louisevictoebello-gmail-com_c3e4977a-cc3f-4bc6-abb1-3532e0458709.pdf"></canvas>
+              <div class="cert-thumb-fallback"><i data-lucide="handshake"></i></div>
+            </div>
+            <div class="cert-body">
+              <div class="cert-meta-top">
+                <span>Completion</span>
+                <span class="cert-date"><i data-lucide="calendar"></i> Sep 30, 2026</span>
               </div>
-              <div class="cert-card-body">
-                <span class="cert-card-label">Certificate of Completion</span>
-                <h3 class="cert-card-title">Engaging Stakeholders for Success</h3>
-                <div class="cert-card-date">
-                  <i data-lucide="calendar"></i>
-                  <span>Sep 30, 2026</span>
-                </div>
-                <button class="cert-card-btn view-cert-btn"
-                        data-img="assets/Engaging_Stakeholders_for_Success_certificate_louisevictoebello-gmail-com_c3e4977a-cc3f-4bc6-abb1-3532e0458709.pdf"
+              <h2 class="cert-title">Engaging Stakeholders for Success</h2>
+              <p class="cert-issuer"><i data-lucide="badge-check"></i> Verified Certificate</p>
+              <div class="cert-actions">
+                <button type="button"
+                        class="btn btn-primary btn-sm view-cert-btn"
+                        data-pdf="assets/Engaging_Stakeholders_for_Success_certificate_louisevictoebello-gmail-com_c3e4977a-cc3f-4bc6-abb1-3532e0458709.pdf"
                         data-title="Engaging Stakeholders for Success"
+                        data-issuer="Verified Certificate"
                         data-date="Sep 30, 2026"
                         data-download="Engaging_Stakeholders_for_Success_certificate.pdf">
-                  View Certificate →
+                  <i data-lucide="eye"></i>
+                  <span>Preview</span>
                 </button>
+                <a href="assets/Engaging_Stakeholders_for_Success_certificate_louisevictoebello-gmail-com_c3e4977a-cc3f-4bc6-abb1-3532e0458709.pdf" download="Engaging_Stakeholders_for_Success_certificate.pdf" class="icon-btn" aria-label="Download Engaging Stakeholders for Success">
+                  <i data-lucide="download"></i>
+                </a>
               </div>
             </div>
+          </article>
 
-            <!-- Certificate Card 9 -->
-            <div class="cert-card"
-                 data-img="assets/Launching_a_Business_Venture_certificate_louisevictoebello-gmail-com_47859e11-39db-4a74-b56a-28177650e2b2.pdf"
+          <!-- 8 -->
+          <article class="cert-card"
+                   data-reveal
+                   data-date="2026-10-20"
+                   data-title="Launching a Business Venture">
+            <div class="cert-preview view-cert-trigger"
+                 role="button"
+                 tabindex="0"
+                 aria-label="Preview Launching a Business Venture"
+                 data-pdf="assets/Launching_a_Business_Venture_certificate_louisevictoebello-gmail-com_47859e11-39db-4a74-b56a-28177650e2b2.pdf"
                  data-title="Launching a Business Venture"
-                 data-date="2026-10-20">
-              <div class="cert-card-preview">
-                <canvas class="cert-thumb-canvas" data-pdf="assets/Launching_a_Business_Venture_certificate_louisevictoebello-gmail-com_47859e11-39db-4a74-b56a-28177650e2b2.pdf"></canvas>
-                <div class="cert-thumb-fallback"><i data-lucide="lightbulb"></i></div>
+                 data-issuer="Verified Certificate"
+                 data-date="Oct 20, 2026"
+                 data-download="Launching_a_Business_Venture_certificate.pdf">
+              <canvas class="cert-thumb-canvas" data-pdf="assets/Launching_a_Business_Venture_certificate_louisevictoebello-gmail-com_47859e11-39db-4a74-b56a-28177650e2b2.pdf"></canvas>
+              <div class="cert-thumb-fallback"><i data-lucide="lightbulb"></i></div>
+            </div>
+            <div class="cert-body">
+              <div class="cert-meta-top">
+                <span>Completion</span>
+                <span class="cert-date"><i data-lucide="calendar"></i> Oct 20, 2026</span>
               </div>
-              <div class="cert-card-body">
-                <span class="cert-card-label">Certificate of Completion</span>
-                <h3 class="cert-card-title">Launching a Business Venture</h3>
-                <div class="cert-card-date">
-                  <i data-lucide="calendar"></i>
-                  <span>Oct 20, 2026</span>
-                </div>
-                <button class="cert-card-btn view-cert-btn"
-                        data-img="assets/Launching_a_Business_Venture_certificate_louisevictoebello-gmail-com_47859e11-39db-4a74-b56a-28177650e2b2.pdf"
+              <h2 class="cert-title">Launching a Business Venture</h2>
+              <p class="cert-issuer"><i data-lucide="badge-check"></i> Verified Certificate</p>
+              <div class="cert-actions">
+                <button type="button"
+                        class="btn btn-primary btn-sm view-cert-btn"
+                        data-pdf="assets/Launching_a_Business_Venture_certificate_louisevictoebello-gmail-com_47859e11-39db-4a74-b56a-28177650e2b2.pdf"
                         data-title="Launching a Business Venture"
+                        data-issuer="Verified Certificate"
                         data-date="Oct 20, 2026"
                         data-download="Launching_a_Business_Venture_certificate.pdf">
-                  View Certificate →
+                  <i data-lucide="eye"></i>
+                  <span>Preview</span>
                 </button>
+                <a href="assets/Launching_a_Business_Venture_certificate_louisevictoebello-gmail-com_47859e11-39db-4a74-b56a-28177650e2b2.pdf" download="Launching_a_Business_Venture_certificate.pdf" class="icon-btn" aria-label="Download Launching a Business Venture">
+                  <i data-lucide="download"></i>
+                </a>
               </div>
             </div>
+          </article>
 
-            <!-- Certificate Card 10 -->
-            <div class="cert-card"
-                 data-img="assets/Optimizing_Generative_AI_certificate_louisevictoebello-gmail-com_827c23a2-5d8b-4f31-8ee1-22f5832cb7ff.pdf"
+          <!-- 9 -->
+          <article class="cert-card"
+                   data-reveal
+                   data-date="2026-10-20"
+                   data-title="Optimizing Generative AI">
+            <div class="cert-preview view-cert-trigger"
+                 role="button"
+                 tabindex="0"
+                 aria-label="Preview Optimizing Generative AI"
+                 data-pdf="assets/Optimizing_Generative_AI_certificate_louisevictoebello-gmail-com_827c23a2-5d8b-4f31-8ee1-22f5832cb7ff.pdf"
                  data-title="Optimizing Generative AI"
-                 data-date="2026-10-20">
-              <div class="cert-card-preview">
-                <canvas class="cert-thumb-canvas" data-pdf="assets/Optimizing_Generative_AI_certificate_louisevictoebello-gmail-com_827c23a2-5d8b-4f31-8ee1-22f5832cb7ff.pdf"></canvas>
-                <div class="cert-thumb-fallback"><i data-lucide="cpu"></i></div>
+                 data-issuer="Verified Certificate"
+                 data-date="Oct 20, 2026"
+                 data-download="Optimizing_Generative_AI_certificate.pdf">
+              <canvas class="cert-thumb-canvas" data-pdf="assets/Optimizing_Generative_AI_certificate_louisevictoebello-gmail-com_827c23a2-5d8b-4f31-8ee1-22f5832cb7ff.pdf"></canvas>
+              <div class="cert-thumb-fallback"><i data-lucide="cpu"></i></div>
+            </div>
+            <div class="cert-body">
+              <div class="cert-meta-top">
+                <span>Completion</span>
+                <span class="cert-date"><i data-lucide="calendar"></i> Oct 20, 2026</span>
               </div>
-              <div class="cert-card-body">
-                <span class="cert-card-label">Certificate of Completion</span>
-                <h3 class="cert-card-title">Optimizing Generative AI</h3>
-                <div class="cert-card-date">
-                  <i data-lucide="calendar"></i>
-                  <span>Oct 20, 2026</span>
-                </div>
-                <button class="cert-card-btn view-cert-btn"
-                        data-img="assets/Optimizing_Generative_AI_certificate_louisevictoebello-gmail-com_827c23a2-5d8b-4f31-8ee1-22f5832cb7ff.pdf"
+              <h2 class="cert-title">Optimizing Generative AI</h2>
+              <p class="cert-issuer"><i data-lucide="badge-check"></i> Verified Certificate</p>
+              <div class="cert-actions">
+                <button type="button"
+                        class="btn btn-primary btn-sm view-cert-btn"
+                        data-pdf="assets/Optimizing_Generative_AI_certificate_louisevictoebello-gmail-com_827c23a2-5d8b-4f31-8ee1-22f5832cb7ff.pdf"
                         data-title="Optimizing Generative AI"
+                        data-issuer="Verified Certificate"
                         data-date="Oct 20, 2026"
                         data-download="Optimizing_Generative_AI_certificate.pdf">
-                  View Certificate →
+                  <i data-lucide="eye"></i>
+                  <span>Preview</span>
                 </button>
+                <a href="assets/Optimizing_Generative_AI_certificate_louisevictoebello-gmail-com_827c23a2-5d8b-4f31-8ee1-22f5832cb7ff.pdf" download="Optimizing_Generative_AI_certificate.pdf" class="icon-btn" aria-label="Download Optimizing Generative AI">
+                  <i data-lucide="download"></i>
+                </a>
               </div>
             </div>
+          </article>
 
-            <!-- Certificate Card 11 -->
-            <div class="cert-card"
-                 data-img="assets/Prompt_Like_an_Engineer_certificate_louisevictoebello-gmail-com_65b320e1-ff5c-423d-a272-e318970df1f4.pdf"
+          <!-- 10 -->
+          <article class="cert-card"
+                   data-reveal
+                   data-date="2026-10-20"
+                   data-title="Prompt Like an Engineer">
+            <div class="cert-preview view-cert-trigger"
+                 role="button"
+                 tabindex="0"
+                 aria-label="Preview Prompt Like an Engineer"
+                 data-pdf="assets/Prompt_Like_an_Engineer_certificate_louisevictoebello-gmail-com_65b320e1-ff5c-423d-a272-e318970df1f4.pdf"
                  data-title="Prompt Like an Engineer"
-                 data-date="2026-10-20">
-              <div class="cert-card-preview">
-                <canvas class="cert-thumb-canvas" data-pdf="assets/Prompt_Like_an_Engineer_certificate_louisevictoebello-gmail-com_65b320e1-ff5c-423d-a272-e318970df1f4.pdf"></canvas>
-                <div class="cert-thumb-fallback"><i data-lucide="terminal"></i></div>
+                 data-issuer="Verified Certificate"
+                 data-date="Oct 20, 2026"
+                 data-download="Prompt_Like_an_Engineer_certificate.pdf">
+              <canvas class="cert-thumb-canvas" data-pdf="assets/Prompt_Like_an_Engineer_certificate_louisevictoebello-gmail-com_65b320e1-ff5c-423d-a272-e318970df1f4.pdf"></canvas>
+              <div class="cert-thumb-fallback"><i data-lucide="terminal"></i></div>
+            </div>
+            <div class="cert-body">
+              <div class="cert-meta-top">
+                <span>Completion</span>
+                <span class="cert-date"><i data-lucide="calendar"></i> Oct 20, 2026</span>
               </div>
-              <div class="cert-card-body">
-                <span class="cert-card-label">Certificate of Completion</span>
-                <h3 class="cert-card-title">Prompt Like an Engineer</h3>
-                <div class="cert-card-date">
-                  <i data-lucide="calendar"></i>
-                  <span>Oct 20, 2026</span>
-                </div>
-                <button class="cert-card-btn view-cert-btn"
-                        data-img="assets/Prompt_Like_an_Engineer_certificate_louisevictoebello-gmail-com_65b320e1-ff5c-423d-a272-e318970df1f4.pdf"
+              <h2 class="cert-title">Prompt Like an Engineer</h2>
+              <p class="cert-issuer"><i data-lucide="badge-check"></i> Verified Certificate</p>
+              <div class="cert-actions">
+                <button type="button"
+                        class="btn btn-primary btn-sm view-cert-btn"
+                        data-pdf="assets/Prompt_Like_an_Engineer_certificate_louisevictoebello-gmail-com_65b320e1-ff5c-423d-a272-e318970df1f4.pdf"
                         data-title="Prompt Like an Engineer"
+                        data-issuer="Verified Certificate"
                         data-date="Oct 20, 2026"
                         data-download="Prompt_Like_an_Engineer_certificate.pdf">
-                  View Certificate →
+                  <i data-lucide="eye"></i>
+                  <span>Preview</span>
                 </button>
+                <a href="assets/Prompt_Like_an_Engineer_certificate_louisevictoebello-gmail-com_65b320e1-ff5c-423d-a272-e318970df1f4.pdf" download="Prompt_Like_an_Engineer_certificate.pdf" class="icon-btn" aria-label="Download Prompt Like an Engineer">
+                  <i data-lucide="download"></i>
+                </a>
               </div>
             </div>
+          </article>
 
-            <!-- Certificate Card 8 -->
-            <div class="cert-card"
-                 data-img="assets/Building Your IT Career.pdf"
+          <!-- 11 -->
+          <article class="cert-card"
+                   data-reveal
+                   data-date="2026-10-13"
+                   data-title="Building Your IT Career">
+            <div class="cert-preview view-cert-trigger"
+                 role="button"
+                 tabindex="0"
+                 aria-label="Preview Building Your IT Career"
+                 data-pdf="assets/Building Your IT Career.pdf"
                  data-title="Building Your IT Career"
-                 data-date="2026-10-13">
-              <div class="cert-card-preview">
-                <canvas class="cert-thumb-canvas" data-pdf="assets/Building Your IT Career.pdf"></canvas>
-                <div class="cert-thumb-fallback"><i data-lucide="briefcase"></i></div>
+                 data-issuer="Verified Certificate"
+                 data-date="Oct 13, 2026"
+                 data-download="Building Your IT Career.pdf">
+              <canvas class="cert-thumb-canvas" data-pdf="assets/Building Your IT Career.pdf"></canvas>
+              <div class="cert-thumb-fallback"><i data-lucide="briefcase"></i></div>
+            </div>
+            <div class="cert-body">
+              <div class="cert-meta-top">
+                <span>Completion</span>
+                <span class="cert-date"><i data-lucide="calendar"></i> Oct 13, 2026</span>
               </div>
-              <div class="cert-card-body">
-                <span class="cert-card-label">Certificate of Completion</span>
-                <h3 class="cert-card-title">Building Your IT Career</h3>
-                <div class="cert-card-date">
-                  <i data-lucide="calendar"></i>
-                  <span>Oct 13, 2026</span>
-                </div>
-                <button class="cert-card-btn view-cert-btn"
-                        data-img="assets/Building Your IT Career.pdf"
+              <h2 class="cert-title">Building Your IT Career</h2>
+              <p class="cert-issuer"><i data-lucide="badge-check"></i> Verified Certificate</p>
+              <div class="cert-actions">
+                <button type="button"
+                        class="btn btn-primary btn-sm view-cert-btn"
+                        data-pdf="assets/Building Your IT Career.pdf"
                         data-title="Building Your IT Career"
+                        data-issuer="Verified Certificate"
                         data-date="Oct 13, 2026"
                         data-download="Building Your IT Career.pdf">
-                  View Certificate →
+                  <i data-lucide="eye"></i>
+                  <span>Preview</span>
                 </button>
+                <a href="assets/Building Your IT Career.pdf" download="Building Your IT Career.pdf" class="icon-btn" aria-label="Download Building Your IT Career">
+                  <i data-lucide="download"></i>
+                </a>
               </div>
             </div>
+          </article>
 
-            <!-- Certificate Card 12 -->
-            <div class="cert-card"
-                 data-img="assets/Computer_Hardware_Basics_certificate_louisevictoebello-gmail-com_d8686fde-4c83-46fb-8bd5-a528a216b661.pdf"
+          <!-- 12 -->
+          <article class="cert-card"
+                   data-reveal
+                   data-date="2026-10-30"
+                   data-title="Computer Hardware Basics">
+            <div class="cert-preview view-cert-trigger"
+                 role="button"
+                 tabindex="0"
+                 aria-label="Preview Computer Hardware Basics"
+                 data-pdf="assets/Computer_Hardware_Basics_certificate_louisevictoebello-gmail-com_d8686fde-4c83-46fb-8bd5-a528a216b661.pdf"
                  data-title="Computer Hardware Basics"
                  data-issuer="Cisco Networking Academy"
-                 data-date="2026-10-30">
-              <div class="cert-card-preview">
-                <canvas class="cert-thumb-canvas" data-pdf="assets/Computer_Hardware_Basics_certificate_louisevictoebello-gmail-com_d8686fde-4c83-46fb-8bd5-a528a216b661.pdf"></canvas>
-                <div class="cert-thumb-fallback"><i data-lucide="hard-drive"></i></div>
+                 data-date="Oct 30, 2026"
+                 data-download="Computer_Hardware_Basics_certificate.pdf">
+              <canvas class="cert-thumb-canvas" data-pdf="assets/Computer_Hardware_Basics_certificate_louisevictoebello-gmail-com_d8686fde-4c83-46fb-8bd5-a528a216b661.pdf"></canvas>
+              <div class="cert-thumb-fallback"><i data-lucide="hard-drive"></i></div>
+            </div>
+            <div class="cert-body">
+              <div class="cert-meta-top">
+                <span>Completion</span>
+                <span class="cert-date"><i data-lucide="calendar"></i> Oct 30, 2026</span>
               </div>
-              <div class="cert-card-body">
-                <span class="cert-card-label">Certificate of Completion</span>
-                <h3 class="cert-card-title">Computer Hardware Basics</h3>
-                <div class="cert-card-date">
-                  <i data-lucide="calendar"></i>
-                  <span>Oct 30, 2026</span>
-                </div>
-                <button class="cert-card-btn view-cert-btn"
-                        data-img="assets/Computer_Hardware_Basics_certificate_louisevictoebello-gmail-com_d8686fde-4c83-46fb-8bd5-a528a216b661.pdf"
+              <h2 class="cert-title">Computer Hardware Basics</h2>
+              <p class="cert-issuer"><i data-lucide="building-2"></i> Cisco Networking Academy</p>
+              <div class="cert-actions">
+                <button type="button"
+                        class="btn btn-primary btn-sm view-cert-btn"
+                        data-pdf="assets/Computer_Hardware_Basics_certificate_louisevictoebello-gmail-com_d8686fde-4c83-46fb-8bd5-a528a216b661.pdf"
                         data-title="Computer Hardware Basics"
                         data-issuer="Cisco Networking Academy"
                         data-date="Oct 30, 2026"
                         data-download="Computer_Hardware_Basics_certificate.pdf">
-                  View Certificate →
+                  <i data-lucide="eye"></i>
+                  <span>Preview</span>
                 </button>
+                <a href="assets/Computer_Hardware_Basics_certificate_louisevictoebello-gmail-com_d8686fde-4c83-46fb-8bd5-a528a216b661.pdf" download="Computer_Hardware_Basics_certificate.pdf" class="icon-btn" aria-label="Download Computer Hardware Basics">
+                  <i data-lucide="download"></i>
+                </a>
               </div>
             </div>
+          </article>
 
-            <!-- Certificate Card 13 -->
-            <div class="cert-card"
-                 data-img="assets/Using_Computer_and_Mobile_Devices_certificate_louisevictoebello-gmail-com_d1b317aa-d640-41db-8dfd-0d56ad703338.pdf"
+          <!-- 13 -->
+          <article class="cert-card"
+                   data-reveal
+                   data-date="2026-10-30"
+                   data-title="Using Computer and Mobile Devices">
+            <div class="cert-preview view-cert-trigger"
+                 role="button"
+                 tabindex="0"
+                 aria-label="Preview Using Computer and Mobile Devices"
+                 data-pdf="assets/Using_Computer_and_Mobile_Devices_certificate_louisevictoebello-gmail-com_d1b317aa-d640-41db-8dfd-0d56ad703338.pdf"
                  data-title="Using Computer and Mobile Devices"
                  data-issuer="Cisco Networking Academy"
-                 data-date="2026-10-30">
-              <div class="cert-card-preview">
-                <canvas class="cert-thumb-canvas" data-pdf="assets/Using_Computer_and_Mobile_Devices_certificate_louisevictoebello-gmail-com_d1b317aa-d640-41db-8dfd-0d56ad703338.pdf"></canvas>
-                <div class="cert-thumb-fallback"><i data-lucide="smartphone"></i></div>
+                 data-date="Oct 30, 2026"
+                 data-download="Using_Computer_and_Mobile_Devices_certificate.pdf">
+              <canvas class="cert-thumb-canvas" data-pdf="assets/Using_Computer_and_Mobile_Devices_certificate_louisevictoebello-gmail-com_d1b317aa-d640-41db-8dfd-0d56ad703338.pdf"></canvas>
+              <div class="cert-thumb-fallback"><i data-lucide="smartphone"></i></div>
+            </div>
+            <div class="cert-body">
+              <div class="cert-meta-top">
+                <span>Completion</span>
+                <span class="cert-date"><i data-lucide="calendar"></i> Oct 30, 2026</span>
               </div>
-              <div class="cert-card-body">
-                <span class="cert-card-label">Certificate of Completion</span>
-                <h3 class="cert-card-title">Using Computer and Mobile Devices</h3>
-                <div class="cert-card-date">
-                  <i data-lucide="calendar"></i>
-                  <span>Oct 30, 2026</span>
-                </div>
-                <button class="cert-card-btn view-cert-btn"
-                        data-img="assets/Using_Computer_and_Mobile_Devices_certificate_louisevictoebello-gmail-com_d1b317aa-d640-41db-8dfd-0d56ad703338.pdf"
+              <h2 class="cert-title">Using Computer and Mobile Devices</h2>
+              <p class="cert-issuer"><i data-lucide="building-2"></i> Cisco Networking Academy</p>
+              <div class="cert-actions">
+                <button type="button"
+                        class="btn btn-primary btn-sm view-cert-btn"
+                        data-pdf="assets/Using_Computer_and_Mobile_Devices_certificate_louisevictoebello-gmail-com_d1b317aa-d640-41db-8dfd-0d56ad703338.pdf"
                         data-title="Using Computer and Mobile Devices"
                         data-issuer="Cisco Networking Academy"
                         data-date="Oct 30, 2026"
                         data-download="Using_Computer_and_Mobile_Devices_certificate.pdf">
-                  View Certificate →
+                  <i data-lucide="eye"></i>
+                  <span>Preview</span>
                 </button>
+                <a href="assets/Using_Computer_and_Mobile_Devices_certificate_louisevictoebello-gmail-com_d1b317aa-d640-41db-8dfd-0d56ad703338.pdf" download="Using_Computer_and_Mobile_Devices_certificate.pdf" class="icon-btn" aria-label="Download Using Computer and Mobile Devices">
+                  <i data-lucide="download"></i>
+                </a>
               </div>
             </div>
+          </article>
 
-          </div>
-        </section>
+        </div>
+      </section>
 
+    </div>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-copy">&copy; 2026 Louise Victor L. Bello. Built for clarity &amp; speed.</p>
+        <p class="footer-meta">Poblacion, Guipos, Zamboanga del Sur · BSIT Portfolio</p>
       </div>
-    </main>
+    </div>
+  </footer>
 
-  </div>
-
-  <!-- Certificate Lightbox Overlay -->
-  <div id="cert-modal" class="modal-overlay cert-modal-overlay">
-    <div class="modal-card cert-modal-card">
+  <!-- Clean PDF Preview Modal -->
+  <div id="pdf-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="pdf-modal-title">
+    <div class="modal-card pdf-modal-card">
       <header class="modal-header">
-        <h3 id="cert-modal-title" style="font-size: 1.35rem;">Certificate Title</h3>
-        <button id="cert-modal-close" class="modal-close-btn" aria-label="Close Certificate Preview">
+        <div class="modal-title-group">
+          <h3 id="pdf-modal-title" class="modal-title">Certificate Preview</h3>
+          <div class="modal-meta-row" id="pdf-modal-meta"></div>
+        </div>
+        <button type="button" id="pdf-modal-close" class="icon-btn" aria-label="Close certificate preview">
           <i data-lucide="x"></i>
         </button>
       </header>
-      <div class="cert-modal-body">
-        <div class="cert-image-preview-container">
-          <img id="cert-modal-img" src="" alt="Certificate Preview" class="cert-modal-img">
-        </div>
-        <div class="cert-modal-footer" style="justify-content: flex-end;">
-          <a id="cert-modal-download" href="#" download class="btn-primary" style="font-size: 0.9rem; padding: 10px 18px;">
-            <i data-lucide="download"></i> Download Certificate
+      <div class="pdf-viewport" id="pdf-modal-viewport"></div>
+      <footer class="modal-footer">
+        <span class="result-count" id="pdf-modal-pages">PDF Document</span>
+        <div class="modal-footer-actions">
+          <a id="pdf-modal-open" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
+            <i data-lucide="external-link"></i>
+            <span>Open Tab</span>
+          </a>
+          <a id="pdf-modal-download" href="#" download class="btn btn-primary btn-sm">
+            <i data-lucide="download"></i>
+            <span>Download PDF</span>
           </a>
         </div>
-      </div>
+      </footer>
     </div>
   </div>
 
-  <!-- PDF.js CDN for clean PDF rendering -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
-
-  <!-- Lucide CDN (async + defer to avoid render-blocking) -->
-  <script src="https://unpkg.com/lucide@1.61.0/dist/umd/lucide.min.js" async defer></script>
-  
-  <!-- Interactive Script -->
-  <script src="app.js" defer></script>
+  <script src="https://unpkg.com/lucide@1.61.0/dist/umd/lucide.min.js" defer></script>
+  <script src="app.js?v=3" defer></script>
 </body>
 </html>
