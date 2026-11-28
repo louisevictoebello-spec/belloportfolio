@@ -1,833 +1,753 @@
-// Helper: Initialize Lucide icons — handles async load timing
-function initLucide() {
-  if (typeof lucide !== 'undefined') {
-    lucide.createIcons();
+/* ==========================================================================
+   LOUISE VICTOR L. BELLO — PORTFOLIO INTERACTIVE SCRIPT
+   ========================================================================== */
+
+const PDF_WORKER_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+const THEME_STORAGE_KEY = 'portfolio-theme-v2';
+
+function refreshIcons() {
+  if (typeof window.lucide !== 'undefined') {
+    window.lucide.createIcons();
   }
 }
 
-// If Lucide loaded before this script, call immediately.
-// If not yet loaded (async), set up an onload listener on the script tag.
-(function() {
-  if (typeof lucide !== 'undefined') {
-    // Already available
-  } else {
-    const lucideScript = document.querySelector('script[src*="lucide"]');
-    if (lucideScript) {
-      lucideScript.addEventListener('load', initLucide);
+function configurePdfWorker() {
+  if (typeof window.pdfjsLib !== 'undefined') {
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDF_WORKER_URL;
+    return true;
+  }
+  return false;
+}
+
+/* --------------------------------------------------------------------------
+   1. Theme Toggle (Light default + localStorage persistence)
+   -------------------------------------------------------------------------- */
+function initThemeToggle() {
+  const root = document.documentElement;
+  const toggleBtn = document.getElementById('theme-toggle');
+
+  let saved = null;
+  try {
+    saved = localStorage.getItem(THEME_STORAGE_KEY);
+  } catch (e) {
+    saved = null;
+  }
+
+  const initialTheme = saved === 'dark' ? 'dark' : 'light';
+  applyTheme(initialTheme, false);
+
+  if (!toggleBtn) return;
+
+  toggleBtn.addEventListener('click', () => {
+    const current = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    const next = current === 'dark' ? 'light' : 'dark';
+    applyTheme(next, true);
+  });
+
+  function applyTheme(theme, persist) {
+    root.setAttribute('data-theme', theme);
+    if (persist) {
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, theme);
+      } catch (e) {
+        // Ignore storage errors in restricted contexts
+      }
+    }
+    if (toggleBtn) {
+      const isDark = theme === 'dark';
+      toggleBtn.setAttribute('aria-pressed', String(!isDark));
+      toggleBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
     }
   }
-})();
+}
 
-document.addEventListener('DOMContentLoaded', () => {
-  // Initialize Lucide Icons (call again in case script loaded between events)
-  initLucide();
+/* --------------------------------------------------------------------------
+   2. Sticky Navbar & Mobile Drawer
+   -------------------------------------------------------------------------- */
+function initNavigation() {
+  const header = document.getElementById('site-header');
+  const menuBtn = document.getElementById('mobile-menu-btn');
+  const drawer = document.getElementById('mobile-drawer');
 
-  // --- Mobile Drawer Toggle ---
-  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-  const sidebar = document.querySelector('.sidebar');
+  const updateHeaderScroll = () => {
+    if (!header) return;
+    header.classList.toggle('scrolled', window.scrollY > 12);
+  };
 
-  // Create overlay element dynamically
-  const overlay = document.createElement('div');
-  overlay.className = 'sidebar-overlay';
-  document.querySelector('.app-container').appendChild(overlay);
+  window.addEventListener('scroll', updateHeaderScroll, { passive: true });
+  updateHeaderScroll();
 
-  const toggleMobileMenu = () => {
-    sidebar.classList.toggle('open');
-    overlay.classList.toggle('active');
+  if (!menuBtn || !drawer) return;
 
-    // Lock/unlock body scrolling on mobile view
-    if (sidebar.classList.contains('open')) {
+  const setDrawerState = (open) => {
+    drawer.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+  };
+
+  menuBtn.addEventListener('click', () => {
+    const isOpen = drawer.classList.contains('open');
+    setDrawerState(!isOpen);
+  });
+
+  drawer.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setDrawerState(false));
+  });
+
+  document.addEventListener('click', (e) => {
+    if (drawer.classList.contains('open') && header && !header.contains(e.target)) {
+      setDrawerState(false);
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && drawer.classList.contains('open')) {
+      setDrawerState(false);
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 768 && drawer.classList.contains('open')) {
+      setDrawerState(false);
+    }
+  });
+}
+
+/* --------------------------------------------------------------------------
+   3. Subtle Scroll Reveal
+   -------------------------------------------------------------------------- */
+function initScrollReveal() {
+  const items = document.querySelectorAll('[data-reveal]');
+  if (items.length === 0) return;
+
+  if (!('IntersectionObserver' in window)) {
+    items.forEach((el) => el.classList.add('is-revealed'));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+  );
+
+  items.forEach((el) => observer.observe(el));
+}
+
+/* --------------------------------------------------------------------------
+   4. Home Page: Profile & Contact Info Modal
+   -------------------------------------------------------------------------- */
+function initInfoModal() {
+  const modal = document.getElementById('info-modal');
+  const titleEl = document.getElementById('info-modal-title');
+  const bodyEl = document.getElementById('info-modal-body');
+  const closeBtn = document.getElementById('info-modal-close');
+  const triggers = document.querySelectorAll('.info-trigger-btn');
+
+  if (!modal || !titleEl || !bodyEl || triggers.length === 0) return;
+
+  const templates = {
+    about: {
+      title: 'Profile & Academic Background',
+      html: `
+        <table class="info-table">
+          <tbody>
+            <tr><th scope="row">Full Name</th><td>Louise Victor L. Bello</td></tr>
+            <tr><th scope="row">Program</th><td>Bachelor of Science in Information Technology (4th Year)</td></tr>
+            <tr><th scope="row">Institution</th><td>JH Cerilles State College</td></tr>
+            <tr><th scope="row">Focus Areas</th><td>Web &amp; Mobile Development, Hardware &amp; Networking, AI Workflows</td></tr>
+            <tr><th scope="row">Core Stack</th><td>PHP, JavaScript, HTML5, CSS3, Flutter, Java, MySQL</td></tr>
+            <tr><th scope="row">Location</th><td>Poblacion, Guipos, Zamboanga del Sur</td></tr>
+            <tr><th scope="row">Birthdate</th><td>October 1, 2003</td></tr>
+          </tbody>
+        </table>`
+    },
+    contact: {
+      title: 'Contact Information',
+      html: `
+        <table class="info-table">
+          <tbody>
+            <tr><th scope="row">Email</th><td><a href="mailto:louisevictoebello@gmail.com">louisevictoebello@gmail.com</a></td></tr>
+            <tr><th scope="row">Phone</th><td><a href="tel:09559077368">09559077368</a></td></tr>
+            <tr><th scope="row">Location</th><td>Poblacion, Guipos, Zamboanga del Sur</td></tr>
+            <tr><th scope="row">GitHub</th><td><a href="https://github.com/louisevictoebello-spec" target="_blank" rel="noopener noreferrer">github.com/louisevictoebello-spec</a></td></tr>
+            <tr><th scope="row">Facebook</th><td><a href="https://www.facebook.com/louise.bello.37" target="_blank" rel="noopener noreferrer">facebook.com/louise.bello.37</a></td></tr>
+          </tbody>
+        </table>`
+    }
+  };
+
+  const closeModal = () => {
+    modal.classList.remove('active');
+    document.body.style.overflow = '';
+  };
+
+  triggers.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.getAttribute('data-info');
+      const data = templates[key];
+      if (!data) return;
+      titleEl.textContent = data.title;
+      bodyEl.innerHTML = data.html;
+      modal.classList.add('active');
       document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
-
-    // Change menu icon state
-    const icon = mobileMenuBtn.querySelector('i');
-    if (icon) {
-      if (sidebar.classList.contains('open')) {
-        icon.setAttribute('data-lucide', 'x');
-      } else {
-        icon.setAttribute('data-lucide', 'menu');
-      }
-      lucide.createIcons();
-    }
-  };
-
-  if (mobileMenuBtn) {
-    mobileMenuBtn.addEventListener('click', toggleMobileMenu);
-  }
-
-  overlay.addEventListener('click', toggleMobileMenu);
-
-  // --- Sidebar Navigation & Smooth Scroll ---
-  const navLinks = document.querySelectorAll('.nav-item');
-  const sections = Array.from(navLinks)
-    .filter(link => !link.classList.contains('no-scrollspy'))
-    .map(link => {
-      const hash = link.getAttribute('href');
-      if (hash && hash.startsWith('#')) {
-        return document.querySelector(hash);
-      }
-      return null;
-    })
-    .filter(Boolean);
-
-  navLinks.forEach(link => {
-    link.addEventListener('click', (e) => {
-      const href = link.getAttribute('href');
-
-      // If it's an anchor link
-      if (href && href.startsWith('#')) {
-        e.preventDefault();
-        const targetSection = document.querySelector(href);
-        if (targetSection) {
-          // Close mobile menu if open
-          if (sidebar.classList.contains('open')) {
-            toggleMobileMenu();
-          }
-
-          // Smooth scroll to target
-          const offsetTop = targetSection.offsetTop - (window.innerWidth <= 768 ? 80 : 20);
-          window.scrollTo({
-            top: offsetTop,
-            behavior: 'smooth'
-          });
-
-          // Set active states immediately
-          navLinks.forEach(l => l.classList.remove('active'));
-          link.classList.add('active');
-        }
-      }
     });
   });
 
-  // --- Scroll Spy ---
-  const scrollSpy = () => {
-    const scrollPos = window.scrollY || document.documentElement.scrollTop;
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
+  });
+}
 
-    // Determine current active section
-    let currentActive = sections[0];
-    const threshold = window.innerWidth <= 768 ? 90 : 150;
+/* --------------------------------------------------------------------------
+   5. Shared PDF Preview Modal (Certificates + Application Letter CTA)
+   -------------------------------------------------------------------------- */
+function initPdfModal() {
+  const modal = document.getElementById('pdf-modal');
+  const titleEl = document.getElementById('pdf-modal-title');
+  const metaEl = document.getElementById('pdf-modal-meta');
+  const viewport = document.getElementById('pdf-modal-viewport');
+  const pagesEl = document.getElementById('pdf-modal-pages');
+  const openLink = document.getElementById('pdf-modal-open');
+  const downloadLink = document.getElementById('pdf-modal-download');
+  const closeBtn = document.getElementById('pdf-modal-close');
 
-    sections.forEach(section => {
-      if (scrollPos >= section.offsetTop - threshold) {
-        currentActive = section;
-      }
-    });
+  if (!modal || !viewport) return;
 
-    if (currentActive) {
-      const activeId = currentActive.getAttribute('id');
-      navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (!link.classList.contains('no-scrollspy') && link.getAttribute('href') === `#${activeId}`) {
-          link.classList.add('active');
-        }
-      });
-    }
+  let activeRenderToken = 0;
+
+  const closeModal = () => {
+    activeRenderToken++;
+    modal.classList.remove('active');
+    document.body.style.overflow = '';
+    viewport.innerHTML = '';
   };
 
-  window.addEventListener('scroll', scrollSpy);
-  // Run once on load to set initial state
-  setTimeout(scrollSpy, 100);
+  const showSpinner = () => {
+    viewport.innerHTML = `
+      <div class="viewer-state">
+        <div class="doc-spinner" aria-hidden="true"></div>
+        <span>Rendering PDF preview…</span>
+      </div>`;
+  };
 
-  // --- Animate Progress Bar on Scroll ---
-  const progressFill = document.querySelector('.progress-fill');
-  const currentlyBuildingCard = document.querySelector('.currently-building-card');
+  const openPdfPreview = (trigger) => {
+    const filePath = trigger.getAttribute('data-pdf');
+    if (!filePath) return;
 
-  if (progressFill && currentlyBuildingCard) {
-    const targetProgress = 45; // Matches new target progress (45%)
-    let animated = false;
+    const title = trigger.getAttribute('data-title') || 'Document Preview';
+    const category = trigger.getAttribute('data-category') || '';
+    const issuer = trigger.getAttribute('data-issuer') || '';
+    const date = trigger.getAttribute('data-date') || '';
+    const downloadName = trigger.getAttribute('data-download') || filePath.split('/').pop();
+    const encodedPath = encodeURI(filePath);
 
-    const animateProgress = () => {
-      const rect = currentlyBuildingCard.getBoundingClientRect();
-      const viewHeight = Math.max(document.documentElement.clientHeight, window.innerHeight);
+    if (titleEl) titleEl.textContent = title;
 
-      // Check if card is in viewport
-      if (!(rect.bottom < 0 || rect.top - viewHeight >= 0)) {
-        if (!animated) {
-          progressFill.style.width = `${targetProgress}%`;
-          animated = true;
-          window.removeEventListener('scroll', animateProgress);
+    if (metaEl) {
+      const chips = [];
+      if (category) chips.push(`<span class="tag tag-accent">${category}</span>`);
+      if (issuer) chips.push(`<span>${issuer}</span>`);
+      if (date) chips.push(`<span>${date}</span>`);
+      metaEl.innerHTML = chips.join('');
+    }
+
+    if (openLink) openLink.href = encodedPath;
+    if (downloadLink) {
+      downloadLink.href = encodedPath;
+      downloadLink.setAttribute('download', downloadName);
+    }
+
+    if (pagesEl) pagesEl.textContent = 'Loading…';
+
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    showSpinner();
+
+    const token = ++activeRenderToken;
+
+    if (!configurePdfWorker()) {
+      viewport.innerHTML = `<iframe class="pdf-fallback-frame" src="${encodedPath}#toolbar=0" title="${title}"></iframe>`;
+      if (pagesEl) pagesEl.textContent = 'PDF Preview';
+      return;
+    }
+
+    window.pdfjsLib
+      .getDocument(encodedPath)
+      .promise.then(async (pdf) => {
+        if (token !== activeRenderToken) return;
+        viewport.innerHTML = '';
+
+        const total = pdf.numPages;
+        if (pagesEl) pagesEl.textContent = `${total} ${total === 1 ? 'Page' : 'Pages'} · PDF`;
+
+        const containerWidth = Math.max((viewport.clientWidth || 720) - 48, 300);
+
+        for (let pageNum = 1; pageNum <= total; pageNum++) {
+          if (token !== activeRenderToken) return;
+          const page = await pdf.getPage(pageNum);
+          if (token !== activeRenderToken) return;
+
+          const baseViewport = page.getViewport({ scale: 1 });
+          const fitScale = Math.min(2.2, Math.max(1.2, (containerWidth / baseViewport.width) * (window.devicePixelRatio || 1.5)));
+          const renderViewport = page.getViewport({ scale: fitScale });
+
+          const canvas = document.createElement('canvas');
+          canvas.className = 'pdf-canvas-page';
+          canvas.width = renderViewport.width;
+          canvas.height = renderViewport.height;
+          canvas.style.width = `${Math.min(containerWidth, baseViewport.width * 1.4)}px`;
+
+          viewport.appendChild(canvas);
+          const ctx = canvas.getContext('2d');
+          await page.render({ canvasContext: ctx, viewport: renderViewport }).promise;
         }
-      }
-    };
+      })
+      .catch((err) => {
+        if (token !== activeRenderToken) return;
+        console.warn('PDF.js preview fallback:', err);
+        viewport.innerHTML = `<iframe class="pdf-fallback-frame" src="${encodedPath}#toolbar=0" title="${title}"></iframe>`;
+        if (pagesEl) pagesEl.textContent = 'PDF Preview';
+      });
+  };
 
-    window.addEventListener('scroll', animateProgress);
-    // Run once on load
-    animateProgress();
+  // Bind certificate buttons, preview thumbnails, and Home Application Letter CTA
+  document.querySelectorAll('.view-cert-btn, .view-cert-trigger, #open-application-letter-btn').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      openPdfPreview(el);
+    });
+
+    if (el.classList.contains('view-cert-trigger')) {
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openPdfPreview(el);
+        }
+      });
+    }
+  });
+
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
+  });
+}
+
+/* --------------------------------------------------------------------------
+   6. Certificates Page: Sorting & Lazy PDF Thumbnails
+   -------------------------------------------------------------------------- */
+function initCertificatesPage() {
+  const grid = document.getElementById('cert-cards-grid');
+  if (!grid) return;
+
+  const sortSelect = document.getElementById('certificates-sort');
+  const countEl = document.getElementById('cert-result-count');
+  const originalCards = Array.from(grid.querySelectorAll('.cert-card'));
+  const totalCount = originalCards.length;
+
+  if (countEl) {
+    countEl.textContent = `${totalCount} Verified Certificates`;
   }
 
-  // --- Simple Reveal Animations for Dashboard Feel ---
-  const cards = document.querySelectorAll('.dashboard-card, .timeline-item, .skill-card, .currently-building-widget, .pill-badge');
-  const revealOnScroll = () => {
-    const viewHeight = window.innerHeight;
-    cards.forEach(card => {
-      const rect = card.getBoundingClientRect();
-      if (rect.top < viewHeight - 50) {
-        card.style.opacity = '1';
-        card.style.transform = 'translateY(0)';
-      }
+  const applySort = () => {
+    const sortVal = sortSelect ? sortSelect.value : 'default';
+    let ordered = [...originalCards];
+
+    if (sortVal !== 'default') {
+      ordered.sort((a, b) => {
+        const dateA = a.getAttribute('data-date') || '';
+        const dateB = b.getAttribute('data-date') || '';
+        const titleA = (a.getAttribute('data-title') || '').trim();
+        const titleB = (b.getAttribute('data-title') || '').trim();
+
+        if (sortVal === 'latest') return dateB.localeCompare(dateA);
+        if (sortVal === 'oldest') return dateA.localeCompare(dateB);
+        if (sortVal === 'az') return titleA.localeCompare(titleB);
+        return 0;
+      });
+    }
+
+    ordered.forEach((card) => {
+      card.classList.add('is-revealed');
+      grid.appendChild(card);
     });
   };
 
-  // Set initial styles for reveal animation
-  cards.forEach(card => {
-    card.style.opacity = '0';
-    card.style.transform = 'translateY(15px)';
-    card.style.transition = 'opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
-  });
-
-  window.addEventListener('scroll', revealOnScroll);
-  // Run once initially with a small delay
-  setTimeout(revealOnScroll, 200);
-
-  // --- Quick Stats Popups (Modals) ---
-  const statCards = document.querySelectorAll('.stats-section .stat-card');
-  const modalOverlay = document.getElementById('stat-modal');
-  const modalTitle = document.getElementById('modal-title');
-  const modalContent = document.getElementById('modal-content');
-  const modalClose = document.getElementById('modal-close');
-
-  if (statCards.length > 0 && modalOverlay && modalTitle && modalContent && modalClose) {
-
-    // Close modal function
-    const closeModal = () => {
-      modalOverlay.classList.remove('active');
-      document.body.style.overflow = '';
-    };
-
-    modalClose.addEventListener('click', closeModal);
-    modalOverlay.addEventListener('click', (e) => {
-      if (e.target === modalOverlay) {
-        closeModal();
-      }
-    });
-
-    // Content templates for each index
-    const modalTemplates = [
-      // Index 0: About me
-      {
-        title: "ABOUT ME",
-        content: `
-          <div class="modal-table-container">
-            <table class="info-table">
-              <tbody>
-                <tr>
-                  <th scope="row">Name</th>
-                  <td>Louise Victor L. Bello</td>
-                </tr>
-                <tr>
-                  <th scope="row">Gender</th>
-                  <td>Male</td>
-                </tr>
-                <tr>
-                  <th scope="row">Age</th>
-                  <td>22</td>
-                </tr>
-                <tr>
-                  <th scope="row">Birthdate</th>
-                  <td>October 1, 2003</td>
-                </tr>
-                <tr>
-                  <th scope="row">Religion</th>
-                  <td>Baptist</td>
-                </tr>
-                <tr>
-                  <th scope="row">School</th>
-                  <td>JH Cerilles State College</td>
-                </tr>
-                <tr>
-                  <th scope="row">Course & Year</th>
-                  <td>Bachelor of Science in Information Technology – 4th Year</td>
-                </tr>
-                <tr>
-                  <th scope="row">Address</th>
-                  <td>Poblacion, Guipos, Zamboanga del Sur</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        `
-      },
-      // Index 1: My Hobbies and Skills
-      {
-        title: "HOBBIES & SKILLS",
-        content: `
-          <div class="modal-table-container">
-            <table class="info-table">
-              <tbody>
-                <tr>
-                  <th scope="row">Primary Skill</th>
-                  <td>Computer Skills</td>
-                </tr>
-                <tr>
-                  <th scope="row">Hobbies</th>
-                  <td>Gaming, Watching Videos, Listening to Music</td>
-                </tr>
-                <tr>
-                  <th scope="row">Programming & Web</th>
-                  <td>PHP, HTML, CSS, JavaScript, Flutter, Java</td>
-                </tr>
-                <tr>
-                  <th scope="row">Database</th>
-                  <td>MySQL</td>
-                </tr>
-                <tr>
-                  <th scope="row">My Favorites</th>
-                  <td>Coding and DIY Repair</td>
-                </tr>
-                <tr>
-                  <th scope="row">Learning Focus</th>
-                  <td>Expo, Capstone, Coding, Mobile Application, and etc.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        `
-      },
-      // Index 2: Contact Me
-      {
-        title: "CONTACT INFORMATION",
-        content: `
-          <div class="modal-table-container">
-            <table class="info-table">
-              <tbody>
-                <tr>
-                  <th scope="row">Email</th>
-                  <td><a href="mailto:louisevictoebello@gmail.com" style="color: var(--accent-color);">louisevictoebello@gmail.com</a></td>
-                </tr>
-                <tr>
-                  <th scope="row">Contact Number</th>
-                  <td><a href="tel:09559077368" style="color: var(--accent-color); font-weight: 600;">09559077368</a></td>
-                </tr>
-                <tr>
-                  <th scope="row">Address</th>
-                  <td>Poblacion, Guipos, Zamboanga del Sur</td>
-                </tr>
-                <tr>
-                  <th scope="row">Facebook</th>
-                  <td><a href="https://www.facebook.com/louise.bello.37" target="_blank" style="color: var(--accent-color);">facebook.com</a></td>
-                </tr>
-                <tr>
-                  <th scope="row">GitHub</th>
-                  <td><a href="https://github.com/louisevactorism7" target="_blank" style="color: var(--accent-color);">github.com</a></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        `
-      }
-    ];
-
-    // Card click listeners
-    statCards.forEach((card, index) => {
-      card.addEventListener('click', () => {
-        const template = modalTemplates[index];
-        if (template) {
-          modalTitle.textContent = template.title;
-          modalContent.innerHTML = template.content;
-
-          // Re-initialize Lucide icons within injected content
-          lucide.createIcons();
-
-          // Open Modal
-          modalOverlay.classList.add('active');
-          document.body.style.overflow = 'hidden';
-        }
-      });
-    });
+  if (sortSelect) {
+    sortSelect.addEventListener('change', applySort);
   }
 
-  // --- Document Viewer Logic for Activities Tab (docx-preview) ---
-  const viewActivityBtns = document.querySelectorAll('.view-activity-btn');
-  const docViewerModal = document.getElementById('doc-viewer-modal');
-  const docPaperContent = document.getElementById('doc-paper-content');
-  const docCloseBtn = document.getElementById('doc-close-btn');
-  const zoomInBtn = document.getElementById('zoom-in-btn');
-  const zoomOutBtn = document.getElementById('zoom-out-btn');
-  const zoomResetBtn = document.getElementById('zoom-reset-btn');
-  const zoomPercentage = document.getElementById('zoom-percentage');
-  const docPaperWrapper = document.getElementById('doc-paper-wrapper');
-  const docPrintBtn = document.getElementById('doc-print-btn');
-  const docDownloadLink = document.getElementById('doc-download-link');
+  // Render PDF thumbnails lazily as cards enter viewport
+  const canvases = document.querySelectorAll('.cert-thumb-canvas[data-pdf]');
+  if (canvases.length > 0 && configurePdfWorker()) {
+    const renderThumbnail = (canvas) => {
+      if (canvas.dataset.rendered === 'true') return;
+      canvas.dataset.rendered = 'true';
 
-  if (viewActivityBtns.length > 0 && docViewerModal && docPaperContent) {
-    // Zoom levels list
-    const zoomScales = [0.5, 0.75, 0.9, 1.0, 1.1, 1.25, 1.5, 1.75, 2.0];
-    let currentZoomIndex = 3; // 100% by default
-
-    const updateZoom = () => {
-      const scale = zoomScales[currentZoomIndex];
-      if (docPaperWrapper) {
-        docPaperWrapper.style.transform = `scale(${scale})`;
-      }
-      if (zoomPercentage) {
-        zoomPercentage.textContent = `${Math.round(scale * 100)}%`;
-      }
-    };
-
-    const showDocLoading = () => {
-      docPaperContent.innerHTML = `
-        <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:400px; gap:16px; color:var(--text-secondary);">
-          <svg style="width:40px;height:40px;animation:spin 1s linear infinite;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="10" opacity="0.25"/>
-            <path d="M12 2a10 10 0 0 1 10 10" stroke="var(--accent-color)"/>
-          </svg>
-          <span style="font-size:0.9rem;">Loading document…</span>
-        </div>`;
-    };
-
-    // Open viewer
-    viewActivityBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const filePath = btn.getAttribute('data-docx') || btn.getAttribute('data-pdf') || btn.getAttribute('data-file');
-        const title = btn.getAttribute('data-title') || 'Document Viewer';
-
-        // Update title
-        const titleEl = document.getElementById('doc-viewer-title');
-        if (titleEl) titleEl.textContent = title;
-
-        // Reset zoom
-        currentZoomIndex = 3;
-        updateZoom();
-
-        // Update download link
-        if (docDownloadLink && filePath) {
-          docDownloadLink.setAttribute('href', filePath);
-          const filename = filePath.split('/').pop().split('?')[0];
-          docDownloadLink.setAttribute('download', filename);
-        }
-
-        // Open modal
-        docViewerModal.classList.add('active');
-        document.body.style.overflow = 'hidden';
-        showDocLoading();
-
-        const cleanPath = filePath ? filePath.split('?')[0].split('#')[0] : '';
-        const ext = cleanPath.substring(cleanPath.lastIndexOf('.') + 1).toLowerCase();
-
-        let renderPromise;
-        if (ext === 'pdf') {
-          // Render PDF via PDF.js as bond paper pages
-          if (typeof pdfjsLib === 'undefined') {
-            renderPromise = Promise.reject(new Error("PDF.js library is not loaded."));
-          } else {
-            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-            renderPromise = pdfjsLib.getDocument(encodeURI(filePath)).promise.then(async (pdf) => {
-              docPaperContent.innerHTML = "";
-              const wrapper = document.createElement('div');
-              wrapper.className = 'docx-wrapper pdf-viewer-wrapper';
-              docPaperContent.appendChild(wrapper);
-
-              for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
-                const page = await pdf.getPage(pageNum);
-                const section = document.createElement('section');
-                section.className = 'docx pdf-page';
-
-                const canvas = document.createElement('canvas');
-                const ctx = canvas.getContext('2d');
-                const viewport = page.getViewport({ scale: 2.0 });
-                canvas.width = viewport.width;
-                canvas.height = viewport.height;
-
-                section.appendChild(canvas);
-                wrapper.appendChild(section);
-
-                await page.render({
-                  canvasContext: ctx,
-                  viewport: viewport
-                }).promise;
-              }
-            });
-          }
-        } else {
-          // Fetch docx and render using docx-preview
-          renderPromise = fetch(encodeURI(filePath))
-            .then(response => {
-              if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
-              return response.arrayBuffer();
-            })
-            .then(arrayBuffer => {
-              // Render docx directly to the container with page break options
-              docPaperContent.innerHTML = ""; // Clear loader
-              return docx.renderAsync(arrayBuffer, docPaperContent, null, {
-                ignoreLastRenderedPageBreak: false,
-                breakPages: true
-              });
-            });
-        }
-
-        renderPromise
-          .then(() => {
-            // Clean up any previously injected spacing override stylesheet if present
-            const oldStyle = document.getElementById('docx-spacing-override');
-            if (oldStyle) oldStyle.remove();
-
-            // After render: count pages and set up scroll-based indicator
-            const pageEl = document.getElementById('doc-page-indicator');
-            const viewerBody = document.getElementById('doc-viewer-body');
-            if (!pageEl) return;
-
-            // Both docx-preview and PDF render each page as a <section> inside the wrapper
-            const pages = docPaperContent.querySelectorAll('section');
-            const totalPages = pages.length;
-
-            if (totalPages <= 1) {
-              pageEl.style.display = 'none';
-              return;
-            }
-
-            pageEl.style.display = 'block';
-            pageEl.textContent = `1 / ${totalPages}`;
-
-            // Disconnect any previous observer
-            if (window._docPageObserver) {
-              window._docPageObserver.disconnect();
-            }
-
-            // Use IntersectionObserver to track which page is most visible
-            const observer = new IntersectionObserver((entries) => {
-              // Find the entry with the highest intersection ratio
-              let topEntry = null;
-              entries.forEach(entry => {
-                if (!topEntry || entry.intersectionRatio > topEntry.intersectionRatio) {
-                  topEntry = entry;
-                }
-              });
-              if (topEntry && topEntry.isIntersecting) {
-                const idx = Array.from(pages).indexOf(topEntry.target) + 1;
-                if (idx > 0) pageEl.textContent = `${idx} / ${totalPages}`;
-              }
-            }, {
-              root: viewerBody,
-              threshold: Array.from({ length: 11 }, (_, i) => i * 0.1)
-            });
-
-            pages.forEach(page => observer.observe(page));
-            window._docPageObserver = observer;
-          })
-          .catch(error => {
-            console.error("Document render error:", error);
-            docPaperContent.innerHTML = `
-              <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:300px; color:#c0392b; font-weight:600; padding: 20px; text-align: center;">
-                <p>Failed to render document.</p>
-                <p style="font-size:0.85rem; font-weight:normal; margin-top:8px; color:var(--text-secondary);">Error details: ${error.message || error}</p>
-                <p style="font-size:0.85rem; font-weight:normal; margin-top:8px; color:var(--text-secondary);">Please use the Download button to download and view the original file.</p>
-              </div>`;
-          });
-      });
-    });
-
-    // Close viewer function
-    const closeViewer = () => {
-      docViewerModal.classList.remove('active');
-      document.body.style.overflow = '';
-      docPaperContent.innerHTML = ''; // Clear content to free up memory
-      const oldStyle = document.getElementById('docx-spacing-override');
-      if (oldStyle) oldStyle.remove();
-      // Reset page indicator
-      const pageEl = document.getElementById('doc-page-indicator');
-      if (pageEl) { pageEl.style.display = 'none'; pageEl.textContent = '1 / 1'; }
-      // Disconnect page observer
-      if (window._docPageObserver) { window._docPageObserver.disconnect(); window._docPageObserver = null; }
-    };
-
-    if (docCloseBtn) {
-      docCloseBtn.addEventListener('click', closeViewer);
-    }
-
-    docViewerModal.addEventListener('click', (e) => {
-      if (e.target === docViewerModal || e.target.classList.contains('doc-viewer-body')) {
-        closeViewer();
-      }
-    });
-
-    // Zoom Actions
-    if (zoomInBtn) {
-      zoomInBtn.addEventListener('click', () => {
-        if (currentZoomIndex < zoomScales.length - 1) {
-          currentZoomIndex++;
-          updateZoom();
-        }
-      });
-    }
-
-    if (zoomOutBtn) {
-      zoomOutBtn.addEventListener('click', () => {
-        if (currentZoomIndex > 0) {
-          currentZoomIndex--;
-          updateZoom();
-        }
-      });
-    }
-
-    if (zoomResetBtn) {
-      zoomResetBtn.addEventListener('click', () => {
-        currentZoomIndex = 3;
-        updateZoom();
-      });
-    }
-
-    // Print functionality
-    if (docPrintBtn) {
-      docPrintBtn.addEventListener('click', () => {
-        window.print();
-      });
-    }
-
-    // Keyboard support (Escape to close, +/- to zoom)
-    document.addEventListener('keydown', (e) => {
-      if (!docViewerModal.classList.contains('active')) return;
-      if (e.key === 'Escape') {
-        closeViewer();
-      } else if (e.key === '=' || e.key === '+') {
-        if (currentZoomIndex < zoomScales.length - 1) {
-          currentZoomIndex++;
-          updateZoom();
-        }
-      } else if (e.key === '-') {
-        if (currentZoomIndex > 0) {
-          currentZoomIndex--;
-          updateZoom();
-        }
-      }
-    });
-  }
-
-  // --- Dynamic Activities List Sorting Logic ---
-  const sortSelect = document.getElementById('activities-sort');
-  const activitiesList = document.getElementById('activities-list');
-
-  if (sortSelect && activitiesList) {
-    const originalActivities = Array.from(activitiesList.querySelectorAll('.activity-card'));
-
-    sortSelect.addEventListener('change', () => {
-      const val = sortSelect.value;
-      let cards = Array.from(activitiesList.querySelectorAll('.activity-card'));
-
-      if (val === 'default') {
-        cards = [...originalActivities];
-      } else {
-        cards.sort((a, b) => {
-          if (val === 'latest') {
-            return b.getAttribute('data-date').localeCompare(a.getAttribute('data-date'));
-          } else if (val === 'oldest') {
-            return a.getAttribute('data-date').localeCompare(b.getAttribute('data-date'));
-          } else if (val === 'az') {
-            return a.getAttribute('data-title').localeCompare(b.getAttribute('data-title'));
-          }
-          return 0;
-        });
-      }
-
-      // Clear list and re-append in sorted order
-      cards.forEach(card => {
-        activitiesList.appendChild(card);
-      });
-    });
-  }
-
-  // --- Dynamic Certificates Grid Sorting Logic ---
-  const certSortSelect = document.getElementById('certificates-sort');
-  const certCardsGrid = document.getElementById('cert-cards-grid') || document.querySelector('.cert-cards-grid');
-
-  if (certSortSelect && certCardsGrid) {
-    const originalCertCards = Array.from(certCardsGrid.querySelectorAll('.cert-card'));
-
-    certSortSelect.addEventListener('change', () => {
-      const val = certSortSelect.value;
-      let cards = Array.from(certCardsGrid.querySelectorAll('.cert-card'));
-
-      if (val === 'default') {
-        cards = [...originalCertCards];
-      } else {
-        cards.sort((a, b) => {
-          const dateA = a.getAttribute('data-date') || '';
-          const dateB = b.getAttribute('data-date') || '';
-          const titleA = (a.getAttribute('data-title') || '').trim();
-          const titleB = (b.getAttribute('data-title') || '').trim();
-
-          if (val === 'latest') {
-            return dateB.localeCompare(dateA);
-          } else if (val === 'oldest') {
-            return dateA.localeCompare(dateB);
-          } else if (val === 'az') {
-            return titleA.localeCompare(titleB);
-          }
-          return 0;
-        });
-      }
-
-      // Clear grid and re-append in sorted order with smooth staggered entrance
-      cards.forEach((card, index) => {
-        card.style.setProperty('--delay', `${index * 60}ms`);
-        card.style.animation = 'none';
-        void card.offsetWidth; // trigger reflow
-        card.style.animation = '';
-        certCardsGrid.appendChild(card);
-      });
-    });
-  }
-
-  // --- Certificate Lightbox Modal Logic ---
-  const certModalOverlay = document.getElementById('cert-modal');
-  const certModalTitle = document.getElementById('cert-modal-title');
-  const certModalImg = document.getElementById('cert-modal-img');
-  const certModalDownload = document.getElementById('cert-modal-download');
-  const certModalClose = document.getElementById('cert-modal-close');
-  const viewCertBtns = document.querySelectorAll('.view-cert-btn');
-
-  if (certModalOverlay && certModalClose && viewCertBtns.length > 0) {
-    const closeCertModal = () => {
-      certModalOverlay.classList.remove('active');
-      document.body.style.overflow = '';
-    };
-
-    const certPreviewContainer = document.querySelector('.cert-image-preview-container');
-
-    const openCertModal = (btn) => {
-      const imgSrc = btn.getAttribute('data-img');
-      const title = btn.getAttribute('data-title') || 'Certificate';
-
-      if (certModalTitle) certModalTitle.textContent = title;
-
-      if (certPreviewContainer) {
-        if (!imgSrc || imgSrc.trim() === '' || imgSrc === '#') {
-          // Empty Placeholder Box View
-          certPreviewContainer.innerHTML = `
-            <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:60px 20px; text-align:center;">
-              <div style="width:64px; height:64px; border-radius:50%; background:var(--bg-secondary, #F4F6F4); display:flex; align-items:center; justify-content:center; color:var(--text-secondary, #666);">
-                <i data-lucide="file-x-2" style="width:32px; height:32px; opacity:0.6;"></i>
-              </div>
-              <h4 style="font-size:1.05rem; color:var(--text-primary); font-weight:600; margin-top:4px;">No Certificate File Attached</h4>
-              <p style="font-size:0.85rem; color:var(--text-secondary); max-width:300px; margin:0 auto; line-height:1.4;">This certificate slot is currently empty. You can replace this slot with your actual file later.</p>
-            </div>`;
-          if (certModalDownload) certModalDownload.style.display = 'none';
-        } else {
-          if (certModalDownload) certModalDownload.style.display = 'inline-flex';
-          const cleanPath = imgSrc.split('?')[0].split('#')[0];
-          const ext = cleanPath.substring(cleanPath.lastIndexOf('.') + 1).toLowerCase();
-
-          if (ext === 'pdf') {
-            // Render PDF cleanly onto canvas via PDF.js — eliminates all browser viewer frames/dark borders
-            certPreviewContainer.innerHTML = `<div style="display:flex; align-items:center; justify-content:center; width:100%; height:100%;"><canvas id="pdf-render-canvas" style="max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; border-radius:4px; box-shadow:0 4px 20px rgba(0,0,0,0.08);"></canvas></div>`;
-
-            if (typeof pdfjsLib !== 'undefined') {
-              pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-              pdfjsLib.getDocument(encodeURI(imgSrc)).promise.then(pdf => {
-                pdf.getPage(1).then(page => {
-                  const canvas = document.getElementById('pdf-render-canvas');
-                  if (!canvas) return;
-                  const ctx = canvas.getContext('2d');
-                  const viewport = page.getViewport({ scale: 2.0 });
-
-                  canvas.height = viewport.height;
-                  canvas.width = viewport.width;
-
-                  page.render({
-                    canvasContext: ctx,
-                    viewport: viewport
-                  });
-                });
-              }).catch(err => {
-                console.error("PDF render error:", err);
-                certPreviewContainer.innerHTML = `<iframe src="${encodeURI(imgSrc)}#toolbar=0" style="width:100%; height:100%; border:none;" title="${title}"></iframe>`;
-              });
-            } else {
-              certPreviewContainer.innerHTML = `<iframe src="${encodeURI(imgSrc)}#toolbar=0" style="width:100%; height:100%; border:none;" title="${title}"></iframe>`;
-            }
-          } else if (ext === 'docx' || ext === 'doc') {
-            // Document file view
-            certPreviewContainer.innerHTML = `
-              <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; padding:40px; text-align:center;">
-                <i data-lucide="file-text" style="width:64px; height:64px; color:var(--accent-color);"></i>
-                <h4 style="font-size:1.1rem; color:var(--text-primary);">${title}</h4>
-                <p style="font-size:0.85rem; color:var(--text-secondary);">Word Document (.${ext})</p>
-              </div>`;
-          } else {
-            // Standard Image (SVG, PNG, JPG, WEBP, GIF)
-            certPreviewContainer.innerHTML = `<img id="cert-modal-img" src="${imgSrc}" alt="${title}" class="cert-modal-img">`;
-          }
-
-          if (certModalDownload && imgSrc) {
-            certModalDownload.href = imgSrc;
-            const exactFilename = btn.getAttribute('data-download') || imgSrc.split('/').pop().split('?')[0].split('#')[0];
-            certModalDownload.setAttribute('download', exactFilename);
-          }
-        }
-      }
-
-      if (typeof lucide !== 'undefined') lucide.createIcons();
-
-      certModalOverlay.classList.add('active');
-      document.body.style.overflow = 'hidden';
-    };
-
-    viewCertBtns.forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        openCertModal(btn);
-      });
-    });
-
-    certModalClose.addEventListener('click', closeCertModal);
-    certModalOverlay.addEventListener('click', (e) => {
-      if (e.target === certModalOverlay) {
-        closeCertModal();
-      }
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && certModalOverlay.classList.contains('active')) {
-        closeCertModal();
-      }
-    });
-  }
-  // --- Staggered entrance animation for Certificate Cards ---
-  document.querySelectorAll('.cert-card').forEach((card, index) => {
-    card.style.setProperty('--delay', `${index * 70}ms`);
-  });
-
-  // --- Render PDF Thumbnails for New Certificate Cards ---
-  const certThumbCanvases = document.querySelectorAll('.cert-thumb-canvas[data-pdf]');
-
-  if (certThumbCanvases.length > 0 && typeof pdfjsLib !== 'undefined') {
-    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-
-    certThumbCanvases.forEach(canvas => {
       const pdfPath = canvas.getAttribute('data-pdf');
       if (!pdfPath) return;
 
-      pdfjsLib.getDocument(encodeURI(pdfPath)).promise.then(pdf => {
-        return pdf.getPage(1);
-      }).then(page => {
-        const container = canvas.parentElement;
-        const containerW = container.offsetWidth || 320;
-        const containerH = container.offsetHeight || 200;
+      window.pdfjsLib
+        .getDocument(encodeURI(pdfPath))
+        .promise.then((pdf) => pdf.getPage(1))
+        .then((page) => {
+          const previewBox = canvas.parentElement;
+          const boxW = previewBox.clientWidth || 320;
+          const boxH = previewBox.clientHeight || 196;
+          const unscaled = page.getViewport({ scale: 1 });
+          const scale = Math.min(boxW / unscaled.width, boxH / unscaled.height) * 2;
+          const viewport = page.getViewport({ scale });
 
-        // Scale to fill preview area
-        const unscaledViewport = page.getViewport({ scale: 1 });
-        const scaleW = containerW / unscaledViewport.width;
-        const scaleH = containerH / unscaledViewport.height;
-        const scale = Math.min(scaleW, scaleH) * 2; // 2x for sharpness
+          canvas.width = viewport.width;
+          canvas.height = viewport.height;
 
-        const viewport = page.getViewport({ scale });
-        canvas.width = viewport.width;
-        canvas.height = viewport.height;
-
-        const ctx = canvas.getContext('2d');
-        return page.render({ canvasContext: ctx, viewport }).promise.then(() => {
-          canvas.classList.add('rendered');
-          // Style canvas to fit inside the preview box
-          canvas.style.width = '100%';
-          canvas.style.height = '100%';
-          canvas.style.objectFit = 'contain';
+          const ctx = canvas.getContext('2d');
+          return page.render({ canvasContext: ctx, viewport }).promise.then(() => {
+            canvas.classList.add('rendered');
+            previewBox.classList.add('loaded');
+          });
+        })
+        .catch(() => {
+          canvas.parentElement.classList.add('loaded');
         });
-      }).catch(err => {
-        console.warn('Cert thumb render failed for', pdfPath, err);
+    };
+
+    if ('IntersectionObserver' in window) {
+      const thumbObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              renderThumbnail(entry.target);
+              thumbObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { rootMargin: '120px' }
+      );
+      canvases.forEach((c) => thumbObserver.observe(c));
+    } else {
+      canvases.forEach(renderThumbnail);
+    }
+  } else if (canvases.length > 0) {
+    canvases.forEach((c) => c.parentElement.classList.add('loaded'));
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. Activities Page: Timeline Sort & Enhanced Document Viewer Modal
+   -------------------------------------------------------------------------- */
+function initActivitiesPage() {
+  const list = document.getElementById('activities-list');
+  if (!list) return;
+
+  const sortSelect = document.getElementById('activities-sort');
+  const countEl = document.getElementById('activity-result-count');
+  const originalItems = Array.from(list.querySelectorAll('.timeline-item'));
+  const totalCount = originalItems.length;
+
+  if (countEl) {
+    countEl.textContent = `${totalCount} Documents`;
+  }
+
+  const applySort = () => {
+    const sortVal = sortSelect ? sortSelect.value : 'default';
+    let ordered = [...originalItems];
+
+    if (sortVal !== 'default') {
+      ordered.sort((a, b) => {
+        const dateA = a.getAttribute('data-date') || '';
+        const dateB = b.getAttribute('data-date') || '';
+        const titleA = (a.getAttribute('data-title') || '').trim();
+        const titleB = (b.getAttribute('data-title') || '').trim();
+
+        if (sortVal === 'latest') return dateB.localeCompare(dateA);
+        if (sortVal === 'oldest') return dateA.localeCompare(dateB);
+        if (sortVal === 'az') return titleA.localeCompare(titleB);
+        return 0;
       });
+    }
+
+    ordered.forEach((item) => {
+      item.classList.add('is-revealed');
+      list.appendChild(item);
+    });
+  };
+
+  if (sortSelect) {
+    sortSelect.addEventListener('change', applySort);
+  }
+
+  // Document Viewer Modal
+  const modal = document.getElementById('doc-viewer-modal');
+  const titleEl = document.getElementById('doc-viewer-title');
+  const formatBadge = document.getElementById('doc-format-badge');
+  const viewerBody = document.getElementById('doc-viewer-body');
+  const paperWrapper = document.getElementById('doc-paper-wrapper');
+  const paperContent = document.getElementById('doc-paper-content');
+  const pageIndicator = document.getElementById('doc-page-indicator');
+  const downloadLink = document.getElementById('doc-download-link');
+  const printBtn = document.getElementById('doc-print-btn');
+  const closeBtn = document.getElementById('doc-close-btn');
+  const zoomInBtn = document.getElementById('zoom-in-btn');
+  const zoomOutBtn = document.getElementById('zoom-out-btn');
+  const zoomResetBtn = document.getElementById('zoom-reset-btn');
+  const zoomPercent = document.getElementById('zoom-percentage');
+  const viewBtns = document.querySelectorAll('.view-activity-btn');
+
+  if (!modal || !paperContent || viewBtns.length === 0) return;
+
+  const zoomScales = [0.6, 0.75, 0.9, 1.0, 1.15, 1.3, 1.5, 1.75];
+  let zoomIdx = 3; // 100%
+  let pageObserver = null;
+  let activeDocToken = 0;
+
+  const updateZoom = () => {
+    const scale = zoomScales[zoomIdx];
+    if (paperWrapper) {
+      if ('zoom' in paperWrapper.style) {
+        paperWrapper.style.zoom = String(scale);
+        paperWrapper.style.transform = '';
+      } else {
+        paperWrapper.style.transform = `scale(${scale})`;
+      }
+    }
+    if (zoomPercent) {
+      zoomPercent.textContent = `${Math.round(scale * 100)}%`;
+    }
+  };
+
+  const showLoadingSpinner = () => {
+    paperContent.innerHTML = `
+      <div class="viewer-state" id="doc-loading-state">
+        <div class="doc-spinner" aria-hidden="true"></div>
+        <span>Loading document…</span>
+      </div>`;
+  };
+
+  const attachPageObserver = () => {
+    if (!pageIndicator) return;
+    const pages = paperContent.querySelectorAll('section');
+    const total = pages.length;
+
+    if (total <= 1) {
+      pageIndicator.style.display = 'none';
+      return;
+    }
+
+    pageIndicator.style.display = 'inline-flex';
+    pageIndicator.textContent = `1 / ${total}`;
+
+    if (pageObserver) pageObserver.disconnect();
+    if (!('IntersectionObserver' in window)) return;
+
+    pageObserver = new IntersectionObserver(
+      (entries) => {
+        let best = null;
+        entries.forEach((entry) => {
+          if (!best || entry.intersectionRatio > best.intersectionRatio) {
+            best = entry;
+          }
+        });
+        if (best && best.isIntersecting) {
+          const idx = Array.from(pages).indexOf(best.target) + 1;
+          if (idx > 0) pageIndicator.textContent = `${idx} / ${total}`;
+        }
+      },
+      {
+        root: viewerBody,
+        threshold: [0.1, 0.25, 0.5, 0.75, 1.0]
+      }
+    );
+
+    pages.forEach((page) => pageObserver.observe(page));
+  };
+
+  const closeViewer = () => {
+    activeDocToken++;
+    modal.classList.remove('active');
+    document.body.style.overflow = '';
+    paperContent.innerHTML = '';
+    if (pageIndicator) {
+      pageIndicator.style.display = 'none';
+      pageIndicator.textContent = '1 / 1';
+    }
+    if (pageObserver) {
+      pageObserver.disconnect();
+      pageObserver = null;
+    }
+  };
+
+  const openDocument = async (btn) => {
+    const filePath = btn.getAttribute('data-file') || btn.getAttribute('data-docx') || btn.getAttribute('data-pdf');
+    if (!filePath) return;
+
+    const title = btn.getAttribute('data-title') || 'Document Viewer';
+    const cleanPath = filePath.split('?')[0].split('#')[0];
+    const ext = cleanPath.substring(cleanPath.lastIndexOf('.') + 1).toLowerCase();
+    const encodedPath = encodeURI(filePath);
+    const filename = cleanPath.split('/').pop();
+
+    if (titleEl) titleEl.textContent = title;
+    if (formatBadge) formatBadge.textContent = ext.toUpperCase();
+    if (downloadLink) {
+      downloadLink.href = encodedPath;
+      downloadLink.setAttribute('download', filename);
+    }
+
+    zoomIdx = 3;
+    updateZoom();
+    if (viewerBody) viewerBody.scrollTop = 0;
+
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    showLoadingSpinner();
+
+    const token = ++activeDocToken;
+
+    try {
+      if (ext === 'pdf') {
+        if (!configurePdfWorker()) {
+          throw new Error('PDF.js library did not load.');
+        }
+        const pdf = await window.pdfjsLib.getDocument(encodedPath).promise;
+        if (token !== activeDocToken) return;
+
+        paperContent.innerHTML = '';
+        const wrapper = document.createElement('div');
+        wrapper.className = 'docx-wrapper pdf-viewer-wrapper';
+        paperContent.appendChild(wrapper);
+
+        for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+          if (token !== activeDocToken) return;
+          const page = await pdf.getPage(pageNum);
+          if (token !== activeDocToken) return;
+
+          const section = document.createElement('section');
+          section.className = 'docx pdf-page';
+
+          const canvas = document.createElement('canvas');
+          const viewport = page.getViewport({ scale: 2.0 });
+          canvas.width = viewport.width;
+          canvas.height = viewport.height;
+
+          section.appendChild(canvas);
+          wrapper.appendChild(section);
+
+          await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+        }
+      } else {
+        if (typeof window.docx === 'undefined') {
+          throw new Error('docx-preview library is not available.');
+        }
+        const response = await fetch(encodedPath);
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+        const buffer = await response.arrayBuffer();
+        if (token !== activeDocToken) return;
+
+        paperContent.innerHTML = '';
+        await window.docx.renderAsync(buffer, paperContent, null, {
+          inWrapper: true,
+          ignoreLastRenderedPageBreak: false,
+          breakPages: true,
+          useBase64URL: true
+        });
+      }
+
+      if (token !== activeDocToken) return;
+      attachPageObserver();
+    } catch (error) {
+      if (token !== activeDocToken) return;
+      console.error('Document viewer error:', error);
+      paperContent.innerHTML = `
+        <div class="viewer-state">
+          <p style="color: var(--text-primary); font-weight: 600;">Unable to render this document inline.</p>
+          <p style="font-size: 0.86rem; max-width: 400px;">${error.message || 'Please download the file directly to view it.'}</p>
+          <a href="${encodedPath}" download="${filename}" class="btn btn-primary btn-sm">Download ${filename}</a>
+        </div>`;
+    }
+  };
+
+  viewBtns.forEach((btn) => {
+    btn.addEventListener('click', () => openDocument(btn));
+  });
+
+  if (closeBtn) closeBtn.addEventListener('click', closeViewer);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal || e.target === viewerBody) closeViewer();
+  });
+
+  if (zoomInBtn) {
+    zoomInBtn.addEventListener('click', () => {
+      if (zoomIdx < zoomScales.length - 1) {
+        zoomIdx++;
+        updateZoom();
+      }
     });
   }
-});
 
+  if (zoomOutBtn) {
+    zoomOutBtn.addEventListener('click', () => {
+      if (zoomIdx > 0) {
+        zoomIdx--;
+        updateZoom();
+      }
+    });
+  }
+
+  if (zoomResetBtn) {
+    zoomResetBtn.addEventListener('click', () => {
+      zoomIdx = 3;
+      updateZoom();
+    });
+  }
+
+  if (printBtn) {
+    printBtn.addEventListener('click', () => window.print());
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (!modal.classList.contains('active')) return;
+    if (e.key === 'Escape') {
+      closeViewer();
+    } else if (e.key === '+' || e.key === '=') {
+      if (zoomIdx < zoomScales.length - 1) {
+        zoomIdx++;
+        updateZoom();
+      }
+    } else if (e.key === '-') {
+      if (zoomIdx > 0) {
+        zoomIdx--;
+        updateZoom();
+      }
+    }
+  });
+}
+
+/* --------------------------------------------------------------------------
+   Boot
+   -------------------------------------------------------------------------- */
+document.addEventListener('DOMContentLoaded', () => {
+  refreshIcons();
+  initThemeToggle();
+  initNavigation();
+  initScrollReveal();
+  initInfoModal();
+  initPdfModal();
+  initCertificatesPage();
+  initActivitiesPage();
+});
